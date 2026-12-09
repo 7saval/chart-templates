@@ -2,6 +2,7 @@ import { createContext, useContext } from 'react'
 import { createStore, useStore, type StoreApi } from 'zustand'
 import {
   applyWidgetEvent,
+  clearSelections,
   createRuntimeState,
   resetFilter,
   setFilterValue,
@@ -18,6 +19,8 @@ export type DashboardState = {
   setParams(params: Record<string, unknown>): void
   setFilterValue(filterId: string, values: unknown[]): void
   resetFilter(filterId: string): void
+  /** 모든 클릭 선택 해제 */
+  clearSelections(): void
   /** 위젯 이벤트 → 인터랙션 선택 갱신 → 호스트 onEvent 통지 */
   dispatch(ev: WidgetEvent): void
 }
@@ -37,6 +40,7 @@ export function createDashboardStore(
     setParams: (params) => set((s) => ({ runtime: { ...s.runtime, params } })),
     setFilterValue: (id, values) => set((s) => ({ runtime: setFilterValue(s.runtime, id, values) })),
     resetFilter: (id) => set((s) => ({ runtime: resetFilter(s.runtime, id) })),
+    clearSelections: () => set((s) => ({ runtime: clearSelections(s.runtime) })),
     dispatch: (ev) => {
       const next = applyWidgetEvent(get().spec, get().runtime, ev)
       if (next !== get().runtime) set({ runtime: next })

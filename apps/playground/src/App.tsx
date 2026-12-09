@@ -1,0 +1,91 @@
+import { useMemo, useState } from 'react'
+import type { WidgetEvent } from '@dashboard/core'
+import { DashboardProvider, DashboardViewer } from '@dashboard/react'
+import { createRestDatasetAdapter } from '@dashboard/mocks'
+import { registry } from './widgets'
+import { salesDashboard, serverDashboard } from './samples'
+
+type Tab = 'sales' | 'server' | 'both' | 'json'
+
+const TABS: { id: Tab; label: string }[] = [
+  { id: 'sales', label: '매출 현황' },
+  { id: 'server', label: '서버 리소스' },
+  { id: 'both', label: '두 대시보드 동시(격리 확인)' },
+  { id: 'json', label: 'Spec JSON 편집' },
+]
+
+// REST 어댑터 → 브라우저 MSW worker(/api/*). 서버 없이 서버 모드와 같은 경로로 동작한다.
+const adapters = { dataset: createRestDatasetAdapter({ baseUrl: '/api' }) }
+
+export function App() {
+  const [tab, setTab] = useState<Tab>('sales')
+  const [lastEvent, setLastEvent] = useState<WidgetEvent | null>(null)
+
+  return (
+    <DashboardProvider adapters={adapters} widgets={registry}>
+      <div className="pg-app">
+        <header className="pg-header">
+          <h1>Dashboard Playground</h1>
+          <nav className="pg-tabs" role="tablist">
+            {TABS.map((t) => (
+              <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}>
+                {t.label}
+              </button>
+            ))}
+          </nav>
+        </header>
+
+        <main className="pg-main">
+          {tab === 'sales' && <DashboardViewer spec={salesDashboard} onEvent={setLastEvent} />}
+          {tab === 'server' && <DashboardViewer spec={serverDashboard} onEvent={setLastEvent} />}
+          {tab === 'both' && (
+            <div className="pg-both">
+              <section>
+                <h2>A</h2>
+                <DashboardViewer spec={salesDashboard} onEvent={setLastEvent} />
+              </section>
+              <section>
+                <h2>B (같은 Spec, 별도 인스턴스)</h2>
+                <DashboardViewer spec={salesDashboard} onEvent={setLastEvent} />
+              </section>
+            </div>
+          )}
+          {tab === 'json' && <JsonEditor />}
+        </main>
+
+        <footer className="pg-footer">
+          마지막 이벤트: {lastEvent ? `${lastEvent.widgetId} · ${lastEvent.event} · ${JSON.stringify(lastEvent.datum)}` : '없음'}
+        </footer>
+      </div>
+    </DashboardProvider>
+  )
+}
+
+/** Spec JSON을 고쳐 적용 → 마이그레이션·zod 검증 → 렌더(실패 시 오류 표시). */
+function JsonEditor() {
+  const [text, setText] = useState(() => JSON.stringify(salesDashboard, null, 2))
+  const [applied, setApplied] = useState(text)
+  const parsed = useMemo(() => {
+    try {
+      return { ok: true as const, value: JSON.parse(applied) as unknown }
+    } catch (e) {
+      return { ok: false as const, message: (e as Error).message }
+    }
+  }, [applied])
+
+  return (
+    <div className="pg-json">
+      <div className="pg-json__editor">
+        <textarea value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} />
+        <div className="pg-json__actions">
+          <button onClick={() => setApplied(text)}>적용</button>
+          <button onClick={() => setText(JSON.stringify(salesDashboard, null, 2))}>매출 샘플</button>
+          <button onClick={() => setText(JSON.stringify(serverDashboard, null, 2))}>서버 샘플</button>
+        </div>
+      </div>
+      <div className="pg-json__preview">
+        {parsed.ok ? <DashboardViewer spec={parsed.value} /> : <p className="pg-error">JSON 문법 오류: {parsed.message}</p>}
+      </div>
+    </div>
+  )
+}

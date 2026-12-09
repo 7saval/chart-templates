@@ -134,6 +134,12 @@ describe('applyWidgetEvent', () => {
     expect(state.selections).toEqual({})
   })
 
+  it('필터를 바꾸거나 초기화하면 클릭 선택은 해제된다', () => {
+    const selected = applyWidgetEvent(spec, createRuntimeState(), click('1월'))
+    expect(setFilterValue(selected, 'region', ['서울']).selections).toEqual({})
+    expect(resetFilter(selected, 'region').selections).toEqual({})
+  })
+
   it('원본 state를 변경하지 않는다', () => {
     const state = createRuntimeState()
     applyWidgetEvent(spec, state, click('1월'))

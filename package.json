@@ -8,7 +8,8 @@
     "build": "pnpm -r build",
     "lint": "pnpm -r lint && eslint packages --no-error-on-unmatched-pattern",
     "storybook": "pnpm --filter dl-ops storybook",
-    "test": "pnpm -r test"
+    "test": "pnpm -r test",
+    "playground": "pnpm --filter playground dev"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

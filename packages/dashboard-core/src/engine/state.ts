@@ -17,14 +17,19 @@ export function createRuntimeState(init: Partial<RuntimeState> = {}): RuntimeSta
   return { filterValues: {}, selections: {}, params: {}, ...init }
 }
 
+/*
+ * 필터를 바꾸면 클릭 선택(selections)은 비운다.
+ * 이유: 선택한 항목이 새 필터로 소스 위젯에서 사라지면 다시 클릭해 해제할 방법이 없고,
+ * "지역=서울 필터 + 부산 클릭"처럼 서로 모순된 조건이 남아 결과가 비어 버린다.
+ */
 export function setFilterValue(state: RuntimeState, filterId: string, values: unknown[]): RuntimeState {
-  return { ...state, filterValues: { ...state.filterValues, [filterId]: values } }
+  return { ...state, filterValues: { ...state.filterValues, [filterId]: values }, selections: {} }
 }
 
 export function resetFilter(state: RuntimeState, filterId: string): RuntimeState {
   const { [filterId]: _removed, ...rest } = state.filterValues
   void _removed
-  return { ...state, filterValues: rest }
+  return { ...state, filterValues: rest, selections: {} }
 }
 
 export function clearSelections(state: RuntimeState): RuntimeState {
