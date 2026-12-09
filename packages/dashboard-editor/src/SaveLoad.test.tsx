@@ -78,6 +78,35 @@ describe('불러오기', () => {
     expect(alert.textContent).toContain('slides: 최소 1개 필요합니다')
     fireEvent.click(screen.getByRole('button', { name: /초안/ }))
     await waitFor(() => expect(onOpen).toHaveBeenCalledWith(good))
+    // remove를 구현하지 않은 저장소면 삭제 버튼이 없다
+    expect(screen.queryByRole('button', { name: '초안 삭제' })).toBeNull()
+  })
+
+  it('삭제: 한 번 더 확인한 뒤 지우고 목록을 다시 읽는다. 실패하면 이유를 보여준다', async () => {
+    const storage = createMemoryStorageAdapter([draft(), { ...draft(), id: 'd2', title: '두 번째' }])
+    const onRemoved = vi.fn()
+    render(
+      <DashboardProvider adapters={{ dataset, storage }} widgets={registry}>
+        <SavedDashboards onOpen={() => {}} onRemoved={onRemoved} />
+      </DashboardProvider>,
+    )
+    fireEvent.click(await screen.findByRole('button', { name: '초안 삭제' }))
+    const confirm = screen.getByRole('group', { name: '초안 삭제 확인' })
+    fireEvent.click(within(confirm).getByRole('button', { name: '취소' }))
+    expect(await storage.list!()).toHaveLength(2)
+
+    fireEvent.click(screen.getByRole('button', { name: '초안 삭제' }))
+    fireEvent.click(within(screen.getByRole('group', { name: '초안 삭제 확인' })).getByRole('button', { name: '삭제' }))
+    await waitFor(() => expect(screen.queryByRole('button', { name: /초안/ })).toBeNull())
+    expect(onRemoved).toHaveBeenCalledWith('d1')
+    expect((await storage.list!()).map((d) => d.id)).toEqual(['d2'])
+
+    // 다른 곳에서 이미 지워진 경우: 실패 이유를 보여주고 목록을 새로 읽는다
+    await storage.remove!('d2')
+    fireEvent.click(screen.getByRole('button', { name: '두 번째 삭제' }))
+    fireEvent.click(within(screen.getByRole('group', { name: '두 번째 삭제 확인' })).getByRole('button', { name: '삭제' }))
+    expect((await screen.findByRole('alert')).textContent).toBe("'두 번째'을(를) 삭제하지 못했습니다: 대시보드 없음: d2")
+    expect(await screen.findByText('저장된 대시보드가 없습니다')).toBeTruthy()
   })
 
   it('storage가 없으면 그리지 않는다', () => {
