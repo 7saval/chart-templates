@@ -96,18 +96,33 @@ export function executeQuery(
 
 function matches(value: unknown, f: FilterSpec): boolean {
   const v = f.values
+  const cmp = (bound: unknown) => compare(truncateDate(value, bound), bound)
   switch (f.operator) {
     case 'eq':
-      return compare(value, v[0]) === 0
+      return cmp(v[0]) === 0
     case 'in':
-      return v.some((x) => compare(value, x) === 0)
+      return v.some((x) => cmp(x) === 0)
     case 'gte':
-      return compare(value, v[0]) >= 0
+      return cmp(v[0]) >= 0
     case 'lte':
-      return compare(value, v[0]) <= 0
+      return cmp(v[0]) <= 0
     case 'between':
-      return compare(value, v[0]) >= 0 && compare(value, v[1]) <= 0
+      return cmp(v[0]) >= 0 && cmp(v[1]) <= 0
   }
+}
+
+const DATE_BOUND = /^\d{4}-\d{2}(-\d{2})?$/
+const DATE_VALUE = /^\d{4}-\d{2}/
+
+/**
+ * 날짜 필터 값은 그 값의 정밀도로 비교한다(core FilterSpec 규칙).
+ * '2026-03'(월)은 2026-03-xx 전체, '2026-03-15'(일)는 그날의 모든 시각과 같다.
+ * 그래서 between ['2026-03-01', '2026-03-15']는 15일 23시 데이터도 포함한다.
+ */
+function truncateDate(value: unknown, bound: unknown): unknown {
+  if (typeof value !== 'string' || typeof bound !== 'string') return value
+  if (!DATE_BOUND.test(bound) || !DATE_VALUE.test(value)) return value
+  return value.slice(0, bound.length)
 }
 
 /** 숫자는 수치 비교, 그 외는 문자열 비교(ISO 날짜 포함). null은 가장 작다. */

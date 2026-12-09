@@ -97,27 +97,8 @@ body {
   transition: opacity 0.15s;
 }
 
-.pg-kpi {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-  height: 100%;
-}
 
-.pg-kpi__value {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 28px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
 
-.pg-kpi__unit {
-  font-size: 14px;
-  color: #6b7280;
-}
 
 .pg-bars {
   list-style: none;
@@ -212,47 +193,11 @@ body {
   background: #f6f8fb;
 }
 
-.pg-filter {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  height: 100%;
-}
 
-.pg-filter__name {
-  font-size: 12px;
-  font-weight: 600;
-  margin-right: 4px;
-}
 
-.pg-chip {
-  border: 1px solid #d5d9e0;
-  background: #fff;
-  border-radius: 999px;
-  padding: 3px 10px;
-  font: inherit;
-  font-size: 12px;
-  cursor: pointer;
-}
 
-.pg-chip[aria-pressed='true'] {
-  background: var(--pg-accent);
-  border-color: var(--pg-accent);
-  color: #fff;
-}
 
-.pg-chip--ghost:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
 
-.pg-text {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.6;
-  color: #4b5563;
-}
 
 /* ── JSON 편집 ─────────────────────────── */
 .pg-json {

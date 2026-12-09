@@ -1,36 +1,18 @@
-import { createWidgetRegistry, defineWidget, useFilter, type WidgetProps } from '@dashboard/react'
-import { chartWidget } from '@dashboard/widgets'
+import { createWidgetRegistry, defineWidget, type WidgetProps } from '@dashboard/react'
+import { builtinWidgets } from '@dashboard/widgets'
 
-// P1 확인용 임시 위젯. 실제 차트·그리드 위젯은 P2의 dashboard-widgets / dashboard-grid에서 만든다.
+// 임시 위젯(bars, table). 표는 P2의 dashboard-grid로 교체한다. 나머지는 @dashboard/widgets 기본 위젯.
 
 const nf = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 1 })
-const compact = new Intl.NumberFormat('ko-KR', { notation: 'compact', maximumFractionDigits: 1 })
 const fmt = (v: unknown) => (typeof v === 'number' ? nf.format(v) : String(v ?? '–'))
 const dtf = new Intl.DateTimeFormat('ko-KR', { dateStyle: 'short', timeStyle: 'short' })
 const fmtCell = (v: unknown, dataType: string) =>
   dataType === 'date' && typeof v === 'string' && v.includes('T') ? dtf.format(new Date(v)) : fmt(v)
-/** KPI용: 100만 이상은 '16.2억'처럼 줄인다. 원래 값은 title로 보여준다. */
-const fmtKpi = (v: unknown) => (typeof v === 'number' && Math.abs(v) >= 1_000_000 ? compact.format(v) : fmt(v))
 
 function Status({ status, error }: Pick<WidgetProps, 'status' | 'error'>) {
   if (status === 'loading') return <div className="pg-muted">불러오는 중…</div>
   if (status === 'error') return <div className="pg-error">오류: {error?.message}</div>
   return null
-}
-
-/** 숫자 하나. options.unit, options.measure(생략 시 첫 measure 컬럼) */
-function KpiWidget({ data, status, error, isFetching, widget }: WidgetProps<{ unit?: string; measure?: string }>) {
-  if (status !== 'success') return <Status status={status} error={error} />
-  const col = widget.options.measure ?? data?.columns.find((c) => c.role === 'measure')?.name
-  const value = col ? data?.rows[0]?.[col] : undefined
-  return (
-    <div className="pg-kpi" data-fetching={isFetching || undefined}>
-      <span className="pg-kpi__value" title={fmt(value)}>
-        {fmtKpi(value)}
-      </span>
-      {widget.options.unit && <span className="pg-kpi__unit">{widget.options.unit}</span>}
-    </div>
-  )
 }
 
 /** 가로 막대(CSS). 첫 dimension = 라벨, 첫 measure = 값. 막대 클릭 → itemClick */
@@ -97,34 +79,8 @@ function TableWidget({ data, status, error, isFetching, emit, highlights }: Widg
   )
 }
 
-/** 다중 선택 칩. 선택이 없으면 전체 */
-function FilterWidget({ widget }: WidgetProps<{ filterId: string; choices: string[] }>) {
-  const { filter, values, setValues, reset } = useFilter(widget.options.filterId)
-  const toggle = (v: string) => setValues(values.includes(v) ? values.filter((x) => x !== v) : [...values, v])
-  return (
-    <div className="pg-filter">
-      <span className="pg-filter__name">{filter?.name}</span>
-      {widget.options.choices.map((c) => (
-        <button key={c} type="button" className="pg-chip" aria-pressed={values.includes(c)} onClick={() => toggle(c)}>
-          {c}
-        </button>
-      ))}
-      <button type="button" className="pg-chip pg-chip--ghost" onClick={reset} disabled={values.length === 0}>
-        전체
-      </button>
-    </div>
-  )
-}
-
-function TextWidget({ widget }: WidgetProps<{ text: string }>) {
-  return <p className="pg-text">{widget.options.text}</p>
-}
-
 export const registry = createWidgetRegistry([
-  chartWidget,
-  defineWidget({ type: 'kpi', component: KpiWidget, label: '숫자' }),
+  ...builtinWidgets,
   defineWidget({ type: 'bars', component: BarsWidget, label: '막대' }),
   defineWidget({ type: 'table', component: TableWidget, label: '표' }),
-  defineWidget({ type: 'filter', component: FilterWidget, label: '필터' }),
-  defineWidget({ type: 'text', component: TextWidget, label: '텍스트' }),
 ])
