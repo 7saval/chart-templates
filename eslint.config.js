@@ -1,5 +1,6 @@
 import js from '@eslint/js'
 import tseslint from 'typescript-eslint'
+import reactHooks from 'eslint-plugin-react-hooks'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 // 모노레포 경계 규칙: packages/* 는 apps/* (호스트·앱 코드)를 import할 수 없다.
@@ -8,7 +9,7 @@ export default defineConfig([
   globalIgnores(['**/dist', '**/node_modules', 'apps', 'server']),
   {
     files: ['packages/**/*.{ts,tsx}'],
-    extends: [js.configs.recommended, tseslint.configs.recommended],
+    extends: [js.configs.recommended, tseslint.configs.recommended, reactHooks.configs.flat.recommended],
     rules: {
       'no-restricted-imports': [
         'error',

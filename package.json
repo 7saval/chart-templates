@@ -1,16 +1,20 @@
 {
   "name": "chart-templates-monorepo",
   "private": true,
+  "type": "module",
   "packageManager": "pnpm@10.34.4",
   "scripts": {
     "dev": "pnpm --filter dl-ops dev",
     "build": "pnpm -r build",
     "lint": "pnpm -r lint && eslint packages --no-error-on-unmatched-pattern",
-    "storybook": "pnpm --filter dl-ops storybook"
+    "storybook": "pnpm --filter dl-ops storybook",
+    "test": "pnpm -r test",
+    "playground": "pnpm --filter playground dev"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.6.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "typescript-eslint": "^8.62.0"
   }
 }

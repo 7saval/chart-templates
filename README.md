@@ -7,8 +7,8 @@
 ```
 apps/
   dl-ops/            # 기존 DL OPS 화면 (예시 호스트 1, Storybook 포함)
-  # playground/      # (P1) MSW 어댑터 단독 실행 앱
-packages/            # (P1~) dashboard-core / react / widgets / grid / mocks
+  playground/        # 단독 개발·데모 앱 (MSW로 서버 없이 동작, :5174)
+packages/            # dashboard-core / react / mocks (P2: widgets / grid)
 server/              # (P3) Dashboard Server (Spring Boot, pnpm 워크스페이스 제외)
 tools/storydoc-ai/   # Storybook 문서 생성 CLI (npm, 별도 의존성)
 ```
@@ -18,6 +18,8 @@ tools/storydoc-ai/   # Storybook 문서 생성 CLI (npm, 별도 의존성)
 ```bash
 pnpm install
 pnpm dev                  # apps/dl-ops 개발 서버
+pnpm playground           # apps/playground (대시보드 데모)
+pnpm test                 # 패키지 단위·계약 테스트
 pnpm build                # 전체 빌드
 pnpm lint                 # 앱 lint + packages 경계 규칙
 pnpm storybook            # apps/dl-ops Storybook (:6006)
