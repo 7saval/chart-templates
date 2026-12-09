@@ -1,14 +1,21 @@
-import { duplicateWidget, removeWidgets, updateWidget } from '@dashboard/core'
+import { useState } from 'react'
+import { duplicateWidget, removeWidgets, updateWidget, type WidgetSpec } from '@dashboard/core'
 import { useDashboardContext } from '@dashboard/react'
 import { useEditor, useEditorStore } from './store'
 import { TextField } from './TextField'
+import { DataPanel } from './DataPanel'
 
-/** 오른쪽 속성 패널. E5~E7에서 데이터·스타일·연동 탭이 붙는다 */
+const TABS = [
+  { id: 'basic', label: '기본' },
+  { id: 'data', label: '데이터' },
+] as const
+type TabId = (typeof TABS)[number]['id']
+
+/** 오른쪽 속성 패널. 기본·데이터 탭(E6~E7에서 스타일·연동 탭이 붙는다) */
 export function Inspector() {
-  const store = useEditorStore()
+  const [tab, setTab] = useState<TabId>('basic')
   const { registry } = useDashboardContext()
   const widget = useEditor((s) => s.spec.slides[0].widgets.find((w) => w.id === s.selectedId))
-  const { apply, select } = store.getState()
 
   if (!widget) {
     return (
@@ -24,6 +31,33 @@ export function Inspector() {
       <h2 className="dbd-editor-heading">
         {def?.label ?? widget.type} <span className="dbd-editor-muted">{widget.id}</span>
       </h2>
+      <div className="dbd-editor-tabs" role="tablist" aria-label="속성 탭">
+        {TABS.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            id={`dbd-editor-tab-${t.id}`}
+            aria-selected={tab === t.id}
+            aria-controls="dbd-editor-tabpanel"
+            onClick={() => setTab(t.id)}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+      <div className="dbd-editor-tabpanel" role="tabpanel" id="dbd-editor-tabpanel" aria-labelledby={`dbd-editor-tab-${tab}`}>
+        {tab === 'data' ? <DataPanel key={widget.id} widget={widget} /> : <BasicPanel widget={widget} />}
+      </div>
+    </aside>
+  )
+}
+
+function BasicPanel({ widget }: { widget: WidgetSpec }) {
+  const store = useEditorStore()
+  const { apply, select } = store.getState()
+  return (
+    <>
       <label className="dbd-editor-field">
         <span>제목</span>
         <TextField
@@ -64,6 +98,6 @@ export function Inspector() {
           삭제
         </button>
       </div>
-    </aside>
+    </>
   )
 }
