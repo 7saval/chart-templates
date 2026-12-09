@@ -9,6 +9,7 @@ import { basicsDashboard } from './samples/basics'
 import { templatesDashboard } from './samples/templates'
 import { TemplateCatalog } from './TemplateCatalog'
 import { EditorTab } from './EditorTab'
+import { ToastProvider } from './toast'
 
 type Tab = 'sales' | 'server' | 'gallery' | 'basics' | 'templates' | 'editor' | 'both' | 'json'
 
@@ -36,6 +37,7 @@ export function App() {
 
   return (
     <DashboardProvider adapters={adapters} widgets={registry}>
+      <ToastProvider />
       <div className="pg-app">
         <header className="pg-header">
           <h1>Dashboard Playground</h1>
