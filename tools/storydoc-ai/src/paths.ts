@@ -6,4 +6,4 @@ import { fileURLToPath } from 'node:url';
 // exactly one directory below the package root, so the same two `..`
 // hops resolve correctly in both dev and compiled modes.
 export const TOOL_DIR = path.resolve(fileURLToPath(import.meta.url), '..', '..');
-export const REPO_ROOT = path.resolve(TOOL_DIR, '..', '..');
+export const REPO_ROOT = path.resolve(TOOL_DIR, '..', '..', 'apps', 'dl-ops');
