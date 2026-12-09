@@ -657,3 +657,104 @@
   text-decoration: underline;
   cursor: pointer;
 }
+
+/* ── 저장 전 점검 ─────────────────────── */
+.dbd-editor-issues-badge[data-level='error'] {
+  border-color: var(--dbd-danger);
+  color: var(--dbd-danger);
+}
+.dbd-editor-issues-badge[data-level='warning'] {
+  border-color: var(--dbd-warning, #d97706);
+}
+.dbd-editor-issues-panel {
+  max-height: 180px;
+  overflow: auto;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--dbd-border);
+  background: var(--dbd-surface);
+}
+.dbd-editor-issues-panel__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.dbd-editor-issues-panel__head .dbd-editor-icon-btn {
+  margin-left: auto;
+}
+.dbd-editor-issues-panel ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dbd-editor-issues-panel li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.dbd-editor-issue__level {
+  flex: none;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--dbd-danger);
+}
+.dbd-editor-issues-panel li[data-level='warning'] .dbd-editor-issue__level {
+  background: var(--dbd-warning, #d97706);
+}
+.dbd-editor-issues-panel .dbd-editor-link-btn {
+  text-align: left;
+}
+.dbd-editor-shield[data-issue='error'] {
+  box-shadow: inset 0 0 0 2px var(--dbd-danger);
+}
+.dbd-editor-shield[data-issue='error'][aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px var(--dbd-editor-accent), inset 0 0 0 4px var(--dbd-danger);
+}
+
+/* ── 저장된 대시보드 ─────────────────────── */
+.dbd-editor-saved {
+  padding: 24px 24px 0;
+  background: var(--dbd-bg);
+  color: var(--dbd-text);
+  font-size: 13px;
+}
+.dbd-editor-saved__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dbd-editor-saved__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--dbd-border);
+  border-radius: 8px;
+  background: var(--dbd-surface);
+  color: var(--dbd-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.dbd-editor-saved__item:hover:not(:disabled) {
+  border-color: var(--dbd-editor-accent);
+}
+.dbd-editor-saved .dbd-editor-error {
+  margin-top: 8px;
+  border-radius: 6px;
+}
+.dbd-editor-saved .dbd-editor-error ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}

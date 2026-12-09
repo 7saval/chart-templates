@@ -1,4 +1,4 @@
-import type { FormSchema } from '@dashboard/core'
+import { issueMessage, type FormSchema, type IssueLike } from '@dashboard/core'
 
 /**
  * 옵션 자동 폼 규칙(순수 함수). 편집기는 JSON Schema(+FormMeta)만 읽고 zod에 의존하지 않는다.
@@ -123,12 +123,9 @@ export function parseNumber(text: string, p: FormSchema, integer: boolean): numb
   return n
 }
 
-/** optionsSchema.safeParse 실패 결과 → 읽을 수 있는 문장 목록(zod issues 모양만 가정) */
+/** optionsSchema.safeParse 실패 결과 → 한국어 문장 목록(zod issues 모양만 가정) */
 export function issueMessages(error: unknown): string[] {
-  const issues = (error as { issues?: { path?: PropertyKey[]; message?: string }[] } | undefined)?.issues
+  const issues = (error as { issues?: IssueLike[] } | undefined)?.issues
   if (!Array.isArray(issues)) return ['옵션이 올바르지 않습니다']
-  return issues.map((i) => {
-    const path = (i.path ?? []).map(String).join('.')
-    return path ? `${path}: ${i.message ?? '올바르지 않음'}` : (i.message ?? '올바르지 않음')
-  })
+  return issues.map(issueMessage)
 }

@@ -1,42 +1,40 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import type { DashboardSpec } from '@dashboard/core'
-import { DashboardEditor, DashboardStart } from '@dashboard/editor'
+import { DashboardEditor, DashboardStart, SavedDashboards, type DashboardEditorHandle } from '@dashboard/editor'
 import { BUILTIN_TEMPLATES } from '@dashboard/widgets'
-import { salesDashboard, serverDashboard } from './samples'
 
-// 편집기 확인용. 저장소 연결(StorageAdapter)은 E8에서 붙인다 — 지금은 콘솔에만 남긴다.
+/**
+ * 편집기 확인용. 저장은 Provider의 adapters.storage(REST → MSW)로 간다.
+ * 서버 쪽도 PUT 때 loadSpec으로 다시 검증한다.
+ */
 export function EditorTab() {
   const [spec, setSpec] = useState<DashboardSpec | null>(null)
+  const editor = useRef<DashboardEditorHandle>(null)
 
   if (!spec) {
     return (
       <div className="pg-editor">
-        <div className="pg-editor__open">
-          샘플 열기:
-          <button type="button" onClick={() => setSpec(salesDashboard)}>
-            {salesDashboard.title}
-          </button>
-          <button type="button" onClick={() => setSpec(serverDashboard)}>
-            {serverDashboard.title}
-          </button>
+        <div className="pg-editor__start">
+          <SavedDashboards onOpen={setSpec} />
+          <DashboardStart onCreate={setSpec} />
         </div>
-        <DashboardStart onCreate={setSpec} />
       </div>
     )
   }
   return (
     <div className="pg-editor">
       <div className="pg-editor__open">
-        <button type="button" onClick={() => setSpec(null)}>
+        <button
+          type="button"
+          onClick={() => {
+            if (editor.current?.isDirty() && !window.confirm('저장하지 않은 변경이 있습니다. 버리고 나갈까요?')) return
+            setSpec(null)
+          }}
+        >
           ← 처음으로
         </button>
       </div>
-      <DashboardEditor
-        key={spec.id}
-        initialSpec={spec}
-        templates={BUILTIN_TEMPLATES}
-        onSave={(s) => console.info('[playground] 저장', s)}
-      />
+      <DashboardEditor key={spec.id} ref={editor} initialSpec={spec} templates={BUILTIN_TEMPLATES} />
     </div>
   )
 }

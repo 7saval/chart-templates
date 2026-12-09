@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import type { WidgetEvent } from '@dashboard/core'
 import { DashboardProvider, DashboardViewer } from '@dashboard/react'
-import { createRestDatasetAdapter } from '@dashboard/mocks'
+import { createRestDatasetAdapter, createRestStorageAdapter } from '@dashboard/mocks'
 import { registry } from './widgets'
 import { salesDashboard, serverDashboard } from './samples'
 import { galleryDashboard } from './samples/gallery'
@@ -24,7 +24,11 @@ const TABS: { id: Tab; label: string }[] = [
 ]
 
 // REST 어댑터 → 브라우저 MSW worker(/api/*). 서버 없이 서버 모드와 같은 경로로 동작한다.
-const adapters = { dataset: createRestDatasetAdapter({ baseUrl: '/api' }) }
+// 저장소도 MSW 메모리라 새로고침하면 처음 샘플 상태로 돌아간다.
+const adapters = {
+  dataset: createRestDatasetAdapter({ baseUrl: '/api' }),
+  storage: createRestStorageAdapter({ baseUrl: '/api' }),
+}
 
 export function App() {
   const [tab, setTab] = useState<Tab>('sales')

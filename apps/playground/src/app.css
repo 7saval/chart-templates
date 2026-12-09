@@ -235,3 +235,9 @@ body {
   font: inherit;
   cursor: pointer;
 }
+.pg-editor__start {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: #fff;
+}

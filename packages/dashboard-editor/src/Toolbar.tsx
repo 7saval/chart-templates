@@ -1,5 +1,6 @@
 import { useEditor, useEditorStore } from './store'
 import { TextField } from './TextField'
+import { IssuesBadge } from './Issues'
 
 export function Toolbar({ onSave, saving }: { onSave: () => void; saving: boolean }) {
   const store = useEditorStore()
@@ -33,6 +34,7 @@ export function Toolbar({ onSave, saving }: { onSave: () => void; saving: boolea
           </button>
         ))}
       </div>
+      <IssuesBadge />
       <span className="dbd-editor-toolbar__status" role="status">
         {saving ? '저장 중…' : dirty ? '저장되지 않은 변경' : '저장됨'}
       </span>

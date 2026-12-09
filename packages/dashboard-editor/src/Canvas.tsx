@@ -7,6 +7,8 @@ import { addFromTemplate } from './actions'
 import { dragging } from './Sidebar'
 import { useEditor, useEditorStore } from './store'
 import { useElementWidth } from './useElementWidth'
+import { useEditorIssues } from './Issues'
+import type { EditorIssue } from './validate'
 
 const toLayouts = (l: Layout) => l.map((it) => ({ id: it.i, x: it.x, y: it.y, w: it.w, h: it.h }))
 
@@ -17,6 +19,13 @@ export function Canvas() {
   const slide = spec.slides[0]
   const { cols, rowHeight, gap } = slide.grid
   const [ref, width] = useElementWidth<HTMLDivElement>()
+  const issues = useEditorIssues()
+  // 위젯별 가장 심한 문제 수준(오류 > 경고)
+  const issueLevel = useMemo(() => {
+    const m = new Map<string, EditorIssue['level']>()
+    for (const i of issues) if (i.widgetId && m.get(i.widgetId) !== 'error') m.set(i.widgetId, i.level)
+    return m
+  }, [issues])
 
   const layout = useMemo<Layout>(
     () => slide.widgets.map((w) => ({ i: w.id, x: w.layout.x, y: w.layout.y, w: w.layout.w, h: w.layout.h, minW: 1, minH: 1 })),
@@ -82,7 +91,7 @@ export function Canvas() {
                 {slide.widgets.map((w) => (
                   <div key={w.id} className="dbd-editor-item" data-selected={w.id === selectedId || undefined}>
                     <WidgetFrame widget={w} fill />
-                    <Shield widget={w} selected={w.id === selectedId} />
+                    <Shield widget={w} selected={w.id === selectedId} issue={issueLevel.get(w.id)} />
                   </div>
                 ))}
               </ReactGridLayout>
@@ -95,7 +104,7 @@ export function Canvas() {
 }
 
 /** 편집 모드에서 위젯 조작(차트 클릭·필터 입력)을 막고 선택만 받는 덮개 */
-function Shield({ widget, selected }: { widget: WidgetSpec; selected: boolean }) {
+function Shield({ widget, selected, issue }: { widget: WidgetSpec; selected: boolean; issue?: EditorIssue['level'] }) {
   const store = useEditorStore()
   const { registry } = useDashboardContext()
   const def = registry.get(widget.type)
@@ -108,6 +117,8 @@ function Shield({ widget, selected }: { widget: WidgetSpec; selected: boolean })
       tabIndex={0}
       aria-pressed={selected}
       aria-label={`${label} 선택`}
+      data-issue={issue}
+      title={issue === 'error' ? '문제가 있습니다(툴바의 문제 목록 참고)' : undefined}
       onClick={() => store.getState().select(widget.id)}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {

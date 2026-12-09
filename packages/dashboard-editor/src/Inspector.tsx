@@ -1,15 +1,13 @@
-import { useState } from 'react'
 import { duplicateWidget, removeWidgets, updateWidget, type WidgetSpec, type WidgetTemplate } from '@dashboard/core'
 import { useDashboardContext } from '@dashboard/react'
-import { useEditor, useEditorStore } from './store'
+import { useEditor, useEditorStore, type InspectorTab as TabId } from './store'
 import { TextField } from './TextField'
 import { DataPanel } from './DataPanel'
 import { StylePanel } from './StylePanel'
 import { FilterPanel } from './FilterPanel'
 import { LinkPanel } from './LinkPanel'
 
-const TAB_LABELS = { basic: '기본', data: '데이터', style: '스타일', filter: '필터', link: '연동' } as const
-type TabId = keyof typeof TAB_LABELS
+const TAB_LABELS: Record<TabId, string> = { basic: '기본', data: '데이터', style: '스타일', filter: '필터', link: '연동' }
 
 /** 위젯별 탭: 필터 위젯은 '필터', 그 외는 '연동' */
 function tabsFor(widget: WidgetSpec): TabId[] {
@@ -18,7 +16,8 @@ function tabsFor(widget: WidgetSpec): TabId[] {
 
 /** 오른쪽 속성 패널. 기본·데이터·스타일 + 필터(필터 위젯)/연동 탭 */
 export function Inspector({ templates = [] }: { templates?: readonly WidgetTemplate[] }) {
-  const [picked, setTab] = useState<TabId>('basic')
+  const picked = useEditor((s) => s.inspectorTab)
+  const setTab = useEditorStore().getState().setInspectorTab
   const { registry } = useDashboardContext()
   const widget = useEditor((s) => s.spec.slides[0].widgets.find((w) => w.id === s.selectedId))
 

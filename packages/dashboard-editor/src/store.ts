@@ -7,6 +7,9 @@ export const HISTORY_LIMIT = 100
 
 export type EditorMode = 'edit' | 'preview'
 
+/** 속성 패널 탭. 필터 위젯은 'filter', 그 외는 'link'가 네 번째 탭 */
+export type InspectorTab = 'basic' | 'data' | 'style' | 'filter' | 'link'
+
 export type EditorState = {
   /** 편집 중인 초안 */
   spec: DashboardSpec
@@ -16,6 +19,9 @@ export type EditorState = {
   mode: EditorMode
   past: DashboardSpec[]
   future: DashboardSpec[]
+  inspectorTab: InspectorTab
+  /** 문제 목록 패널 열림 */
+  issuesOpen: boolean
 
   /** 편집 연산 적용. 바뀌면 실행취소 기록에 쌓는다 */
   apply(op: (spec: DashboardSpec) => DashboardSpec): void
@@ -28,6 +34,10 @@ export type EditorState = {
   redo(): void
   select(id: string | null): void
   setMode(mode: EditorMode): void
+  setInspectorTab(tab: InspectorTab): void
+  setIssuesOpen(open: boolean): void
+  /** 문제 항목 클릭: 편집 모드로, 위젯 선택, 해당 탭 열기 */
+  focus(widgetId: string, tab?: InspectorTab): void
   /** 저장 성공 후 기준점 갱신 */
   markSaved(spec: DashboardSpec): void
   /** 외부에서 Spec 교체(불러오기). 기록·선택 초기화 */
@@ -48,6 +58,8 @@ export function createEditorStore(initial: DashboardSpec): EditorStore {
       mode: 'edit',
       past: [],
       future: [],
+      inspectorTab: 'basic',
+      issuesOpen: false,
 
       apply: (op) => {
         const { spec, past, selectedId } = get()
@@ -80,6 +92,9 @@ export function createEditorStore(initial: DashboardSpec): EditorStore {
       },
       select: (id) => set({ selectedId: id }),
       setMode: (mode) => set({ mode, ...(mode === 'preview' && { selectedId: null }) }),
+      setInspectorTab: (inspectorTab) => set({ inspectorTab }),
+      setIssuesOpen: (issuesOpen) => set({ issuesOpen }),
+      focus: (widgetId, tab) => set({ mode: 'edit', selectedId: widgetId, ...(tab && { inspectorTab: tab }) }),
       markSaved: (spec) => set({ saved: spec }),
       reset: (spec) => set({ spec, saved: spec, past: [], future: [], selectedId: null }),
     }
