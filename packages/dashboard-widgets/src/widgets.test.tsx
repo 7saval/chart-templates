@@ -84,6 +84,29 @@ describe('기본 위젯', () => {
     await waitFor(() => expect(screen.getByTestId('ids').textContent).toBe('1,2,3,4,5,6,7,8'))
   })
 
+  it('다중 콤보: 창 크기가 바뀌어도(이벤트 대상이 window) 오류 없이 목록을 닫는다', async () => {
+    renderSpec(
+      spec(
+        [{ id: 'f', type: 'filter', layout: { x: 0, y: 4, w: 4, h: 1 }, options: { filterId: 'region', control: 'multiCombo', choices: ['서울'] } }],
+        [regionFilter('in')],
+      ),
+    )
+    await screen.findByRole('button', { name: '지역: 전체' })
+    const errors: unknown[] = []
+    const onError = (e: ErrorEvent) => {
+      errors.push(e.error)
+      e.preventDefault()
+    }
+    window.addEventListener('error', onError)
+    try {
+      window.dispatchEvent(new Event('resize'))
+      document.dispatchEvent(new Event('scroll'))
+    } finally {
+      window.removeEventListener('error', onError)
+    }
+    expect(errors).toEqual([])
+  })
+
   it('기간 필터: 양쪽을 다 입력해야 반영, 월 단위', async () => {
     renderSpec(
       spec(

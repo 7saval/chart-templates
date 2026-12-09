@@ -83,8 +83,10 @@ function MultiComboControl({ o, values, setValues, choices, loading, label }: Co
       el.style.left = `${Math.min(r.left, window.innerWidth - 240)}px`
       el.style.minWidth = `${r.width}px`
     }
+    // 목록 밖 스크롤·창 크기 변경이면 닫는다. resize의 대상은 window(Node 아님)라 contains에 그대로 넘기면 안 된다
     const close = (e: Event) => {
-      if (!el.contains(e.target as Node) && el.matches(':popover-open')) el.hidePopover()
+      const inside = e.target instanceof Node && el.contains(e.target)
+      if (!inside && el.matches(':popover-open')) el.hidePopover()
     }
     el.addEventListener('beforetoggle', place)
     window.addEventListener('scroll', close, true)
