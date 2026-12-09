@@ -86,3 +86,9 @@
   color: var(--dbd-danger);
   font-size: 14px;
 }
+
+/* 편집기 격자 항목 안에서 부모 크기 채우기 */
+.dbd-widget[data-fill] {
+  width: 100%;
+  height: 100%;
+}

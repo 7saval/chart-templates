@@ -1,5 +1,6 @@
 export { DashboardProvider, useDashboardContext, type DashboardProviderProps } from './provider'
-export { DashboardViewer, type DashboardViewerProps } from './viewer/DashboardViewer'
+export { DashboardScope, DashboardViewer, type DashboardScopeProps, type DashboardViewerProps } from './viewer/DashboardViewer'
+export { WidgetFrame } from './viewer/WidgetFrame'
 export {
   createWidgetRegistry,
   defineWidget,

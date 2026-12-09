@@ -8,8 +8,9 @@ import { galleryDashboard } from './samples/gallery'
 import { basicsDashboard } from './samples/basics'
 import { templatesDashboard } from './samples/templates'
 import { TemplateCatalog } from './TemplateCatalog'
+import { EditorTab } from './EditorTab'
 
-type Tab = 'sales' | 'server' | 'gallery' | 'basics' | 'templates' | 'both' | 'json'
+type Tab = 'sales' | 'server' | 'gallery' | 'basics' | 'templates' | 'editor' | 'both' | 'json'
 
 const TABS: { id: Tab; label: string }[] = [
   { id: 'sales', label: '매출 현황' },
@@ -17,6 +18,7 @@ const TABS: { id: Tab; label: string }[] = [
   { id: 'gallery', label: '차트 갤러리' },
   { id: 'basics', label: '기본 위젯' },
   { id: 'templates', label: '템플릿 34종' },
+  { id: 'editor', label: '편집기' },
   { id: 'both', label: '두 대시보드 동시(격리 확인)' },
   { id: 'json', label: 'Spec JSON 편집' },
 ]
@@ -65,6 +67,7 @@ export function App() {
               </section>
             </div>
           )}
+          {tab === 'editor' && <EditorTab />}
           {tab === 'json' && <JsonEditor />}
         </main>
 

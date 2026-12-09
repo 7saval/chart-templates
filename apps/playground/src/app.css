@@ -203,3 +203,10 @@ body {
   width: 100%;
   height: 100%;
 }
+
+.pg-editor {
+  height: calc(100vh - 140px);
+  border: 1px solid #e3e6eb;
+  border-radius: 8px;
+  overflow: hidden;
+}

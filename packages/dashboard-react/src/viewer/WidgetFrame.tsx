@@ -5,7 +5,11 @@ import { useDashboardContext } from '../provider'
 import { useDashboardStore } from '../store'
 import { WidgetErrorBoundary } from './WidgetErrorBoundary'
 
-export function WidgetFrame({ widget }: { widget: WidgetSpec }) {
+/**
+ * 위젯 하나(제목 막대 + 본문). 기본은 CSS grid 칸에 배치하고,
+ * fill이면 부모 크기를 채운다(편집기 격자 항목 안에서 쓸 때).
+ */
+export function WidgetFrame({ widget, fill = false }: { widget: WidgetSpec; fill?: boolean }) {
   const { registry } = useDashboardContext()
   const def = registry.get(widget.type)
   const showTitle = widget.chrome === 'titlebar' && widget.title
@@ -16,10 +20,15 @@ export function WidgetFrame({ widget }: { widget: WidgetSpec }) {
       data-widget-id={widget.id}
       data-widget-type={widget.type}
       aria-label={widget.title ?? widget.id}
-      style={{
-        gridColumn: `${widget.layout.x + 1} / span ${widget.layout.w}`,
-        gridRow: `${widget.layout.y + 1} / span ${widget.layout.h}`,
-      }}
+      data-fill={fill || undefined}
+      style={
+        fill
+          ? undefined
+          : {
+              gridColumn: `${widget.layout.x + 1} / span ${widget.layout.w}`,
+              gridRow: `${widget.layout.y + 1} / span ${widget.layout.h}`,
+            }
+      }
     >
       {showTitle && <header className="dbd-widget__title">{widget.title}</header>}
       <div className="dbd-widget__body">
