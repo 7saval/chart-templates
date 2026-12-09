@@ -71,7 +71,51 @@ export function serverMetricsDataset(): MemoryDataset {
   }
 }
 
+const CHANNELS = ['온라인', '매장', '전화']
+
+/**
+ * 주문 내역 — 성능 실측용 대용량(기본 12,000행). 원본 행 조회는 maxRows(10,000)를 넘어 truncated가 된다.
+ * 2026년 1년치, 날짜·지역·채널·상품별 주문 한 건이 한 행.
+ */
+export function ordersDataset(count = 12_000): MemoryDataset {
+  const rand = seededRandom(2026)
+  const start = Date.UTC(2026, 0, 1)
+  const rows: Row[] = []
+  for (let i = 0; i < count; i++) {
+    const day = new Date(start + Math.floor((i / count) * 365) * 86_400_000).toISOString().slice(0, 10)
+    const qty = 1 + Math.floor(rand() * 20)
+    rows.push({
+      order_id: i + 1,
+      date: day,
+      month: day.slice(0, 7),
+      region: REGIONS[Math.floor(rand() * REGIONS.length)],
+      channel: CHANNELS[Math.floor(rand() * CHANNELS.length)],
+      product: PRODUCTS[Math.floor(rand() * PRODUCTS.length)],
+      qty,
+      amount: qty * (30 + Math.floor(rand() * 170)) * 1000,
+    })
+  }
+  return {
+    meta: {
+      id: 'orders',
+      name: '주문 내역(대용량)',
+      type: 'table',
+      columns: [
+        { name: 'order_id', label: '주문번호', dataType: 'number', role: 'dimension' },
+        { name: 'date', label: '주문일', dataType: 'date', role: 'dimension' },
+        { name: 'month', label: '월', dataType: 'string', role: 'dimension' },
+        { name: 'region', label: '지역', dataType: 'string', role: 'dimension' },
+        { name: 'channel', label: '채널', dataType: 'string', role: 'dimension' },
+        { name: 'product', label: '상품', dataType: 'string', role: 'dimension' },
+        { name: 'qty', label: '수량', dataType: 'number', role: 'measure' },
+        { name: 'amount', label: '금액', dataType: 'number', role: 'measure', description: '원 단위' },
+      ],
+    },
+    rows,
+  }
+}
+
 /** playground 기본 데이터셋 묶음 */
 export function sampleDatasets(): MemoryDataset[] {
-  return [salesDataset(), serverMetricsDataset()]
+  return [salesDataset(), serverMetricsDataset(), ordersDataset()]
 }

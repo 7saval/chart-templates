@@ -7,11 +7,12 @@ import { salesDashboard, serverDashboard } from './samples'
 import { galleryDashboard } from './samples/gallery'
 import { basicsDashboard } from './samples/basics'
 import { templatesDashboard } from './samples/templates'
+import { perfDashboard } from './samples/perf'
 import { TemplateCatalog } from './TemplateCatalog'
 import { EditorTab } from './EditorTab'
 import { ToastProvider } from './toast'
 
-type Tab = 'sales' | 'server' | 'gallery' | 'basics' | 'templates' | 'editor' | 'both' | 'json'
+type Tab = 'sales' | 'server' | 'gallery' | 'basics' | 'templates' | 'perf' | 'editor' | 'both' | 'json'
 
 const TABS: { id: Tab; label: string }[] = [
   { id: 'sales', label: '매출 현황' },
@@ -19,6 +20,7 @@ const TABS: { id: Tab; label: string }[] = [
   { id: 'gallery', label: '차트 갤러리' },
   { id: 'basics', label: '기본 위젯' },
   { id: 'templates', label: '템플릿 34종' },
+  { id: 'perf', label: '성능(30 위젯)' },
   { id: 'editor', label: '편집기' },
   { id: 'both', label: '두 대시보드 동시(격리 확인)' },
   { id: 'json', label: 'Spec JSON 편집' },
@@ -61,6 +63,7 @@ export function App() {
               <DashboardViewer spec={templatesDashboard} onEvent={setLastEvent} />
             </>
           )}
+          {tab === 'perf' && <DashboardViewer spec={perfDashboard} onEvent={setLastEvent} />}
           {tab === 'both' && (
             <div className="pg-both">
               <section>

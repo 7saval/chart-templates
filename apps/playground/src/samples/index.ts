@@ -1,4 +1,5 @@
 import type { DashboardSpec } from '@dashboard/core'
+import { perfDashboard } from './perf'
 
 // 자체 샘플 대시보드(데모·E2E용). 데이터는 @dashboard/mocks의 가상 데이터셋을 쓴다.
 
@@ -261,4 +262,5 @@ export const serverDashboard: DashboardSpec = {
   ],
 }
 
-export const samples = [salesDashboard, serverDashboard]
+// 편집기 저장 목록 초기값. 성능 실측 대시보드도 편집기에서 열어 볼 수 있게 넣는다
+export const samples = [salesDashboard, serverDashboard, perfDashboard]

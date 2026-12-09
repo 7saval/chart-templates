@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { datasetMetaSchema } from '@dashboard/core'
-import { sampleDatasets } from './samples'
+import { ordersDataset, sampleDatasets } from './samples'
 import { contractDataset, contractDatasetCsv } from '../contract/fixtures'
 
 describe('샘플 데이터셋', () => {
@@ -16,6 +16,14 @@ describe('샘플 데이터셋', () => {
       for (const row of ds.rows) expect(Object.keys(row).sort()).toEqual(names)
     },
   )
+
+  it('주문 내역은 12,000행(maxRows 10,000 초과)이고 1년치 날짜에 고르게 퍼진다', () => {
+    const { rows } = ordersDataset()
+    expect(rows).toHaveLength(12_000)
+    expect(rows[0].date).toBe('2026-01-01')
+    expect(rows.at(-1)!.date).toBe('2026-12-31')
+    expect(new Set(rows.map((r) => r.month)).size).toBe(12)
+  })
 
   it('계약 CSV는 헤더 + 8행', () => {
     const lines = contractDatasetCsv().trim().split('\n')
