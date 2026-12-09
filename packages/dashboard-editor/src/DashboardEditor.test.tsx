@@ -122,3 +122,18 @@ describe('DashboardEditor', () => {
     expect(screen.getByText('A')).toBeTruthy()
   })
 })
+
+describe('DashboardStart', () => {
+  it('레이아웃을 고르면 칸마다 빈 위젯이 있는 Spec으로 시작', async () => {
+    const { DashboardStart } = await import('./index')
+    const onCreate = vi.fn()
+    render(<DashboardStart createId={() => 'new'} onCreate={onCreate} />)
+    fireEvent.change(screen.getByLabelText('제목'), { target: { value: '영업 현황' } })
+    fireEvent.click(screen.getByRole('button', { name: '위 1 · 아래 3' }))
+    const spec = onCreate.mock.calls[0][0] as DashboardSpec
+    expect(spec).toMatchObject({ id: 'new', title: '영업 현황' })
+    expect(spec.slides[0].widgets.map((w) => w.type)).toEqual(['empty', 'empty', 'empty', 'empty'])
+    fireEvent.click(screen.getByRole('button', { name: '빈 대시보드' }))
+    expect((onCreate.mock.calls[1][0] as DashboardSpec).slides[0].widgets).toEqual([])
+  })
+})

@@ -230,6 +230,8 @@
 .dbd-editor-canvas {
   min-height: 0;
   overflow: auto;
+  /* 오른쪽 끝 위젯의 크기 조절 손잡이가 몇 px 밖으로 나가 가로 스크롤이 생기지 않게 */
+  overflow-x: hidden;
   background: var(--dbd-bg);
 }
 .dbd-editor-surface {
@@ -282,4 +284,51 @@
 }
 .dbd-editor-item .react-resizable-handle {
   z-index: 3;
+}
+
+/* ── 시작 화면 ─────────────────────── */
+.dbd-editor-start {
+  padding: 24px;
+  overflow: auto;
+}
+.dbd-editor-start__title {
+  width: min(360px, 100%);
+  margin-bottom: 8px;
+}
+.dbd-editor-start__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dbd-editor-start__item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--dbd-border);
+  border-radius: 8px;
+  background: var(--dbd-surface);
+  color: var(--dbd-text);
+  font: inherit;
+  cursor: pointer;
+}
+.dbd-editor-start__item:hover {
+  border-color: var(--dbd-editor-accent);
+}
+.dbd-editor-start__preview {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 3px;
+  height: 72px;
+  padding: 4px;
+  border-radius: 4px;
+  background: var(--dbd-bg);
+}
+.dbd-editor-start__preview > span {
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--dbd-editor-accent) 30%, var(--dbd-surface));
 }
