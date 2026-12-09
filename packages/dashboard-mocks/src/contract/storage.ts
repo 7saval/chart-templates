@@ -45,5 +45,15 @@ export function describeStorageAdapterContract(name: string, setup: Setup) {
       const list = await storage.list()
       expect(list).toContainEqual({ id: 'c-list', title: '계약 테스트 대시보드' })
     })
+
+    it('remove를 구현했다면 지운 뒤 load는 reject, list에서 빠지고, 없는 id 삭제는 reject', async () => {
+      const storage = await setup()
+      if (!storage.remove) return
+      await storage.save(contractDashboard('c-remove'))
+      await storage.remove('c-remove')
+      await expect(storage.load('c-remove')).rejects.toThrow()
+      if (storage.list) expect((await storage.list()).map((d) => d.id)).not.toContain('c-remove')
+      await expect(storage.remove('c-remove')).rejects.toThrow()
+    })
   })
 }

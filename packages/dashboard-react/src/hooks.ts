@@ -4,6 +4,7 @@ import {
   buildQueryRequest,
   findWidget,
   getHighlights,
+  getSourceSelections,
   MIN_REFRESH_SEC,
   stableStringify,
   type QueryRequest,
@@ -51,6 +52,13 @@ export function useHighlights(widgetId: string) {
   const spec = useDashboardStore((s) => s.spec)
   const runtime = useDashboardStore((s) => s.runtime)
   return useMemo(() => getHighlights(spec, widgetId, runtime), [spec, widgetId, runtime])
+}
+
+/** 이 위젯이 소스인 인터랙션에서 지금 선택된 값(선택 표시용) */
+export function useSourceSelections(widgetId: string) {
+  const spec = useDashboardStore((s) => s.spec)
+  const runtime = useDashboardStore((s) => s.runtime)
+  return useMemo(() => getSourceSelections(spec, widgetId, runtime), [spec, widgetId, runtime])
 }
 
 /** 필터 위젯용. Spec 기본값과 런타임 값을 합친 현재 값을 돌려준다. */

@@ -43,6 +43,9 @@ export function createMemoryStorageAdapter(initial: DashboardSpec[] = []): Stora
     async list() {
       return [...store.values()].map((s) => ({ id: s.id, title: s.title }))
     },
+    async remove(id) {
+      if (!store.delete(id)) throw new Error(`대시보드 없음: ${id}`)
+    },
   }
 }
 

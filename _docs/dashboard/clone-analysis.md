@@ -172,7 +172,7 @@ type DatasetMeta = { id: string; name: string; type: 'rest' | 'sql' | 'push'; pa
 | 위젯 범위 | ECharts 기본 시리즈 차트 12종(A.8), 템플릿 34종, 기본 그리드(정렬·페이징·가상화·푸터 집계), 텍스트·이미지·필터. 위젯 레지스트리(`registerWidget`)는 처음부터 개방 |
 | 데이터셋 | 테이블·SQL·CSV 업로드 3방식 |
 | 서버 | PostgreSQL·MySQL 지원, 메타 저장소 PostgreSQL, 다중 테넌트 제외 |
-| 인증 | `frontend-mono` 쿠키 세션 계약을 서버가 구현(코드 복사 없이 계약만 따라 작성, SDK에는 넣지 않음). 권한은 `owner_id` 소유자만 수정 |
+| 인증 | `frontend-mono` 쿠키 세션 계약을 서버가 구현(`frontend-mono` 코드는 가져와 써도 됨, SDK에는 넣지 않음). 권한은 `owner_id` 소유자만 수정 |
 | 배포 형태 | React 패키지(뷰어·편집기 엔트리 분리)만. `mount()`·Web Component·UMD 제외 |
 | 의존성 | `react`·`react-dom`·`@tanstack/react-query` peer, `zustand`·`echarts` 내부 |
 | 스타일 | 접두사(`dbd-`) 클래스 + CSS 변수 토큰, 컴파일된 CSS 배포, Shadow DOM 미사용 |
@@ -182,13 +182,27 @@ type DatasetMeta = { id: string; name: string; type: 'rest' | 'sql' | 'push'; pa
 | 실시간 | 폴링만(위젯별 주기, 최소 5초). `DatasetAdapter.subscribe?`는 계약만 |
 | AI | MVP 제외. `AiAdapter` 타입과 컬럼 메타(`role`·`description`)만 계약에 남김 |
 | 성능 목표(측정 기준) | 위젯 30개 이하, 쿼리 결과 10,000행(`truncated` 표시), 타임아웃 30초, 캐시 적중 시 첫 렌더 2초, 동시 사용자 약 10명 |
-| 접근성·다국어·출력 | 한국어 기본(i18n 키 구조), 키보드·기본 ARIA, 위젯·대시보드 PNG 캡처만 |
+| 접근성·다국어·출력 | 한국어 기본(i18n 키 구조), 키보드·기본 ARIA. 출력(캡처·PDF·PPT)은 MVP 제외 — B**5 데모 방식을 따르되 그 기능을 만들 때 검토(아래 '출력 재검토 결과') |
 | 데이터셋 레지스트리 | `server/`가 레퍼런스 백엔드로 제공(9.5). 호스트별 구현은 `HostApiDatasetAdapter`로 |
 
 ### 후속 백로그 (MVP 제외)
-3D·특수 차트(부록 A), 지도, 엑셀 입출력·피벗·PDF, 자유 배치·멀티 슬라이드 UI, 데이터셋 고급 방식(조인·혼합·집계 빌더·xlsx·Web API·IoT), RBAC·SSO·알람·타이머·조건 표시, SSE·WebSocket, AI 전체, 버전 이력·공유 링크·템플릿 공유, 영어, 두 연결 모드 혼용, Verdaccio·외부 배포.
+3D·특수 차트(부록 A), 지도, 엑셀 입출력·피벗, 출력(위젯·슬라이드 캡처 API, PDF·PPT, 위젯 데이터 다운로드), 자유 배치·멀티 슬라이드 UI, 편집 보조(대시보드 복제·위젯 잠금·드롭 교체·잘라내기/붙여넣기), 드릴다운·팝업, 데이터셋 고급 방식(조인·혼합·집계 빌더·xlsx·Web API·IoT), RBAC·SSO·알람·타이머·조건 표시, SSE·WebSocket, AI 전체, 버전 이력·공유 링크·템플릿 공유, 영어, 두 연결 모드 혼용, Verdaccio·외부 배포.
 
 ### 여전히 열려 있는 항목
+- ✅ **출력 재검토 결과** (2026-12-09): PNG 캡처는 **제거**. 출력은 B**5 데모 방식을 따르되, 그 기능을 만들 때 다시 검토한다(후속).
+  - **왜 들어갔나**: 45행("PDF 저장, 슬라이드/위젯 캡처")과 A.8 "이미지 변환 → 로컬 저장(PNG)"이 근거였다.
+    - A.8의 필수 기준이 "ECharts 기본·기본 DOM으로 되는가"였다. 쓸모가 아니라 구현 난이도로 필수가 됐다.
+    - 7장 결정은 PDF·엑셀을 후속으로 미루는 범위 축소였고, 남은 PNG가 필요한지는 묻지 않았다.
+  - **B**5 데모 확인** (demo SDK, 2026-12-09)
+    - **대시보드 API**: `captureWidget(id, cb)`, `captureSlideAt(index, cb)`, `saveAsImages(cb)`. 모두 파일을 만들지 않고 **canvas를 돌려주는 개발자용 API**다.
+    - **쓰임새**: 대시보드 기능 메뉴의 출력 항목은 "PDF 저장" 하나뿐이다. 예제는 `saveAsImages()`로 받은 위젯별 canvas와 좌표(x·y·슬라이드)를 jsPDF(대시보드 크기 PDF 1장)와 pptxgen(슬라이드마다 PPT 1장)으로 조립한다. 화면 설명은 "html2canvas, jsPDF, pptxgen을 이용해 구현한 샘플"이다. 즉 **목적은 보고서 문서(PDF·PPT) 내보내기**이고, 조립은 호스트 몫이다.
+    - **기본 대시보드 UI**: 이미지·PDF 저장 버튼이 없다. 위젯 메뉴에 있는 내보내기는 **"위젯 데이터 다운로드"**(데이터)다.
+    - **차트 제품**: "로컬로 이미지 저장"(PNG/PDF, 서버 JSP 경유), "서버로 이미지 전송"(base64 → 서버 파일), "차트 데이터 CSV 저장".
+  - **호스트 확인**: dl-ops에는 내보내기가 없다. frontend-mono consulting 보고서는 PDF만 있고, 방식은 브라우저 인쇄(`window.print()`)다. PNG 캡처를 쓰는 곳은 없다.
+  - **결론**
+    - P2에서 만든 PNG 저장 기능(뷰어 `captureDashboard`/`captureWidget`, modern-screenshot)은 B**5에도 없는 형태라 제거했다. 구현 기록은 커밋 `520383e`에 있다.
+    - 출력 기능을 착수할 때 B**5 형태(위젯·슬라이드 캡처 API → PDF·PPT 조립, 화면 내장은 데이터 다운로드)를 기준으로 목적·사용자부터 검토한다.
+    - 참고로 `520383e`의 구현에서 얻은 것이 있다: 가상 스크롤·sticky 보정, 복제본 스크롤바 문제.
 - 성능 목표 수치의 실측 검증, 서버 감사 로그 요구
 - 지도 도입 시점의 데이터 출처·라이선스·코드 체계
 - AI 착수 시 벤더·비용·외부 전송 허용 범위
@@ -253,7 +267,7 @@ server/                # Dashboard Server(Spring Boot) — pnpm 워크스페이�
 const inst = mountDashboard(el, { spec, mode: 'view', adapters, theme });
 inst.setParams({ from, to }); inst.on('widget:itemClick', h); inst.getSpec(); inst.destroy();
 ```
-명령형 핸들(ref)도 제공: getSpec/setSpec, addWidget, setFilter, captureWidget, undo/redo — B**5 Dashboard API의 타입 안전 버전. (`exportPdf`는 후속, MVP 출력은 PNG 캡처만)
+명령형 핸들(ref)도 제공: getSpec/setSpec, addWidget, setFilter, undo/redo — B**5 Dashboard API의 타입 안전 버전. (캡처 API·PDF/PPT 출력은 후속, 7장 '출력 재검토 결과')
 
 ### 8.5 어댑터 계약 (호스트가 구현)
 > MVP 확정은 `DatasetAdapter`·`StorageAdapter`·`AuthAdapter` 3개. `AiAdapter`·`MapAdapter`·`TelemetryAdapter`는 **타입만 정의**하고 구현은 후속(AiAdapter 미제공 시 AI UI 자동 비활성). 레퍼런스 구현은 `dashboard-mocks`(MSW)와 서버용 어댑터 두 가지, 호스트 검증용 계약 테스트 스위트를 함께 제공한다.
@@ -340,7 +354,7 @@ POST   /api/ai/generate                 {task, prompt, context, schema}
 - **Spring Boot(Java/JDBC) 권장**: JDBC로 국내 공공·SI 환경 DB(Oracle·Tibero·MSSQL·MySQL/MariaDB·PostgreSQL·Altibase·Cubrid 등)까지 확장 가능. MVP 지원은 PostgreSQL·MySQL. (대안: Node — 국산 DB 드라이버 지원이 약함)
 - 메타 저장소: **PostgreSQL 확정**(Flyway로 스키마 관리, H2 미사용) — 고객 DB와 분리.
 - 배포: 독립 Docker 이미지 + docker-compose(서버 + 메타 PostgreSQL). 위치는 이 레포의 `server/`.
-- 인증: **`frontend-mono` 쿠키 세션 계약**(`/auth/login`·`/auth/refresh`·`/auth/logout`·`/me`, ApiEnvelope, 401 시 refresh)을 서버가 구현한다. 인증 코드는 복사하지 않고 계약만 따라 새로 작성(앱 레벨 레퍼런스에만 두고 SDK 패키지에는 넣지 않음). 외부 IdP·SSO 위임은 후속.
+- 인증: **`frontend-mono` 쿠키 세션 계약**(`/auth/login`·`/auth/refresh`·`/auth/logout`·`/me`, ApiEnvelope, 401 시 refresh)을 서버가 구현한다. 인증 코드는 `frontend-mono` 것을 가져와 써도 된다(앱 레벨 레퍼런스에만 두고 SDK 패키지에는 넣지 않음). 외부 IdP·SSO 위임은 후속.
 
 ### 9.7 MVP 범위 (확정 — 7장)
 | 포함 (MVP) | 이후 단계 |
@@ -586,7 +600,7 @@ POST   /api/ai/generate                 {task, prompt, context, schema}
 | 확대/축소(8) | `dataZoom` 옵션(라인·컬럼·바·영역·플롯·콤비) | — | — |
 | 이벤트(9) | 오버 툴팁, 클릭 정보, 클릭→다른 위젯 필터(InteractionSpec), 범례 클릭 | 클릭 URL 이동, 드릴다운 | 출력 완료 콜백(코드 기반) |
 | 데이터 에디터(3) | — | 전부 | — |
-| 이미지 변환(2) | 로컬 저장(PNG) | — | 서버 전송 |
+| 이미지 변환(2) | — | 로컬 저장(출력 기능과 함께 검토) | 서버 전송 |
 | 대용량(3) | 라인·플롯 3,000점(`large` 모드) | 스크롤 1,000개 | — |
 | 여러 차트(3) | 서로 다른 차트·데이터, 같은 차트 다른 데이터 | 십자선 동기화 | — |
 | 웹 접근성(7) | — | 전부(패턴·스크린리더). MVP 접근성은 키보드·기본 ARIA만 | — |

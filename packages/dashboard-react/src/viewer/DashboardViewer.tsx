@@ -40,17 +40,18 @@ export function DashboardViewer({ spec: raw, params, onEvent, renderError, class
   return <ViewerInstance key={loaded.spec.id} spec={loaded.spec} params={params} onEvent={onEvent} className={className} />
 }
 
-function ViewerInstance({
-  spec,
-  params,
-  onEvent,
-  className,
-}: {
+export type DashboardScopeProps = {
   spec: DashboardSpec
   params?: Record<string, unknown>
   onEvent?: (ev: WidgetEvent) => void
-  className?: string
-}) {
+  children: ReactNode
+}
+
+/**
+ * 대시보드 인스턴스 범위: 인스턴스 store(필터·선택·파라미터)를 만들어 하위 WidgetFrame에 제공한다.
+ * 뷰어와 편집기 캔버스가 같이 쓴다. spec은 검증된 것이어야 한다.
+ */
+export function DashboardScope({ spec, params, onEvent, children }: DashboardScopeProps) {
   const [store] = useState<DashboardStore>(() => createDashboardStore(spec, { params }))
 
   useEffect(() => {
@@ -67,9 +68,23 @@ function ViewerInstance({
     store.getState().setParams(JSON.parse(paramsKey))
   }, [store, paramsKey])
 
+  return <DashboardStoreContext.Provider value={store}>{children}</DashboardStoreContext.Provider>
+}
+
+function ViewerInstance({
+  spec,
+  params,
+  onEvent,
+  className,
+}: {
+  spec: DashboardSpec
+  params?: Record<string, unknown>
+  onEvent?: (ev: WidgetEvent) => void
+  className?: string
+}) {
   const slide = spec.slides[0] // MVP: UI는 1슬라이드(7장)
   return (
-    <DashboardStoreContext.Provider value={store}>
+    <DashboardScope spec={spec} params={params} onEvent={onEvent}>
       <div className={['dbd-root', className].filter(Boolean).join(' ')} data-dashboard-id={spec.id}>
         <div
           className="dbd-grid"
@@ -84,6 +99,6 @@ function ViewerInstance({
           ))}
         </div>
       </div>
-    </DashboardStoreContext.Provider>
+    </DashboardScope>
   )
 }

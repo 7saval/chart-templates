@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "perf": "playwright test -c playwright.perf.config.ts"
   },
   "msw": {
     "workerDirectory": [
@@ -16,14 +19,19 @@
   },
   "dependencies": {
     "@dashboard/core": "workspace:*",
+    "@dashboard/editor": "workspace:*",
+    "@dashboard/grid": "workspace:*",
     "@dashboard/mocks": "workspace:*",
     "@dashboard/react": "workspace:*",
+    "@dashboard/widgets": "workspace:*",
     "@tanstack/react-query": "^5.108.7",
     "msw": "^2.15.0",
     "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "react-dom": "^19.2.8",
+    "sonner": "^2.0.8"
   },
   "devDependencies": {
+    "@playwright/test": "1.61.1",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
     "@vitejs/plugin-react": "^6.0.5",

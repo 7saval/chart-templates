@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { dashboardSpecSchema, widgetSpecSchema } from './index'
+import { dashboardSpecSchema, validateSlotMapping, widgetSpecSchema, type SlotDef } from './index'
 import { validDashboard } from '../test/fixtures'
 
 describe('dashboardSpecSchema', () => {
@@ -63,5 +63,24 @@ describe('widgetSpecSchema', () => {
   it('격자 밖 좌표는 거부한다(w는 1 이상, x는 0 이상)', () => {
     expect(widgetSpecSchema.safeParse({ ...base, layout: { x: -1, y: 0, w: 4, h: 3 } }).success).toBe(false)
     expect(widgetSpecSchema.safeParse({ ...base, layout: { x: 0, y: 0, w: 0, h: 3 } }).success).toBe(false)
+  })
+})
+
+describe('validateSlotMapping', () => {
+  const slots = [
+    { name: 'category', label: '항목', role: 'dimension', accept: ['string'], min: 1, max: 1 },
+    { name: 'value', label: '값', role: 'measure', accept: ['number'], min: 1, max: 3 },
+  ] as const satisfies SlotDef[]
+
+  it('정상 매핑은 오류 없음', () => {
+    expect(validateSlotMapping([...slots], { category: ['region'], value: ['amount', 'qty'] })).toEqual([])
+  })
+
+  it('필수 누락·최대 초과·알 수 없는 슬롯', () => {
+    expect(validateSlotMapping([...slots], { value: ['a', 'b', 'c', 'd'], extra: ['x'] })).toEqual([
+      '알 수 없는 슬롯: extra',
+      '항목: 최소 1개 필요',
+      '값: 최대 3개',
+    ])
   })
 })

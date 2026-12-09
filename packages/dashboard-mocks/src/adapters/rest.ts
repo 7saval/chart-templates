@@ -59,5 +59,6 @@ export function createRestStorageAdapter(opts: RestAdapterOptions): StorageAdapt
     load: (id) => request<unknown>('GET', `/dashboards/${encodeURIComponent(id)}`),
     save: (spec) => request<void>('PUT', `/dashboards/${encodeURIComponent(spec.id)}`, spec),
     list: () => request<{ id: string; title: string }[]>('GET', '/dashboards'),
+    remove: (id) => request<void>('DELETE', `/dashboards/${encodeURIComponent(id)}`),
   }
 }

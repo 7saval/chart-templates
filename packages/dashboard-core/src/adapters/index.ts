@@ -56,6 +56,8 @@ export interface StorageAdapter {
   load(id: string): Promise<unknown> // 원본 JSON. 검증·마이그레이션은 loadSpec이 한다.
   save(spec: DashboardSpec): Promise<void>
   list?(): Promise<{ id: string; title: string }[]>
+  /** 삭제. 없는 id면 reject(호출 쪽 목록이 어긋났음을 알 수 있게). 구현하지 않으면 편집기는 삭제 버튼을 숨긴다 */
+  remove?(id: string): Promise<void>
 }
 
 export interface AuthAdapter {

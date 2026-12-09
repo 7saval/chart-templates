@@ -77,6 +77,12 @@ export function createHandlers(opts: HandlerOptions) {
       dashboards.set(params.id, result.spec)
       return new HttpResponse(null, { status: 204 })
     }),
+
+    http.delete<{ id: string }>(`${base}/dashboards/:id`, async ({ params }) => {
+      await wait()
+      if (!dashboards.delete(params.id)) return error(404, 'dashboard_not_found', `대시보드 없음: ${params.id}`)
+      return new HttpResponse(null, { status: 204 })
+    }),
   ]
 }
 

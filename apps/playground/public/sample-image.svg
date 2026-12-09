@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-label="샘플 이미지">
+  <!-- playground용 자체 제작 샘플 이미지 -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2f6fed"/>
+      <stop offset="1" stop-color="#22a06b"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" rx="12" fill="url(#g)"/>
+  <g fill="#fff" opacity="0.9">
+    <rect x="40" y="110" width="28" height="40" rx="3"/>
+    <rect x="84" y="86" width="28" height="64" rx="3"/>
+    <rect x="128" y="60" width="28" height="90" rx="3"/>
+    <rect x="172" y="74" width="28" height="76" rx="3"/>
+    <rect x="216" y="40" width="28" height="110" rx="3"/>
+  </g>
+  <text x="40" y="34" fill="#fff" font-family="sans-serif" font-size="16" font-weight="700">Sample Image</text>
+</svg>

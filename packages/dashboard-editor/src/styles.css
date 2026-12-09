@@ -1,0 +1,876 @@
+/* @dashboard/editor 스타일. 접두사 dbd-editor-, 색은 --dbd-* 토큰 */
+
+/*
+ * react-grid-layout 기본 스타일. 라이브러리 CSS를 그대로 @import 하면 .react-grid-item 등이 전역에 걸려
+ * 호스트가 쓰는 react-grid-layout(다른 버전)까지 바꾼다. 필요한 규칙만 편집기 캔버스(.dbd-editor-surface) 안으로 한정했다.
+ * 크기 조절 손잡이는 우하단(se)·오른쪽(e)·아래(s)만 쓴다(Canvas resizeConfig).
+ */
+.dbd-editor-surface .react-grid-layout {
+  position: relative;
+  transition: height 200ms ease;
+}
+.dbd-editor-surface .react-grid-item {
+  transition: all 200ms ease;
+  transition-property: left, top, width, height;
+}
+.dbd-editor-surface .react-grid-item img {
+  pointer-events: none;
+  user-select: none;
+}
+.dbd-editor-surface .react-grid-item.cssTransforms {
+  transition-property: transform, width, height;
+}
+.dbd-editor-surface .react-grid-item.resizing {
+  transition: none;
+  z-index: 1;
+  will-change: width, height;
+}
+.dbd-editor-surface .react-grid-item.react-draggable-dragging {
+  transition: none;
+  z-index: 3;
+  will-change: transform;
+}
+.dbd-editor-surface .react-grid-item.dropping {
+  visibility: hidden;
+}
+.dbd-editor-surface .react-grid-item.react-grid-placeholder {
+  transition-duration: 100ms;
+  z-index: 2;
+  user-select: none;
+}
+.dbd-editor-surface .react-grid-item.react-grid-placeholder.placeholder-resizing {
+  transition: none;
+}
+.dbd-editor-surface .react-grid-item > .react-resizable-handle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  opacity: 0;
+}
+.dbd-editor-surface .react-grid-item:hover > .react-resizable-handle {
+  opacity: 1;
+}
+.dbd-editor-surface .react-grid-item > .react-resizable-handle::after {
+  content: '';
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 5px;
+  height: 5px;
+  border-right: 2px solid rgba(0, 0, 0, 0.4);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.4);
+}
+.dbd-editor-surface .react-resizable-hide > .react-resizable-handle {
+  display: none;
+}
+.dbd-editor-surface .react-grid-item > .react-resizable-handle-se {
+  bottom: 0;
+  right: 0;
+  cursor: se-resize;
+}
+.dbd-editor-surface .react-grid-item > .react-resizable-handle-e {
+  top: 50%;
+  right: 0;
+  margin-top: -10px;
+  cursor: ew-resize;
+  transform: rotate(315deg);
+}
+.dbd-editor-surface .react-grid-item > .react-resizable-handle-s {
+  bottom: 0;
+  left: 50%;
+  margin-left: -10px;
+  cursor: ns-resize;
+  transform: rotate(45deg);
+}
+
+.dbd-editor {
+  --dbd-editor-accent: var(--dbd-series-1);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 600px;
+  outline: none;
+  font-size: 13px;
+}
+
+/* ── 공통 입력 ─────────────────────── */
+.dbd-editor-input,
+.dbd-editor select,
+.dbd-editor textarea {
+  box-sizing: border-box;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--dbd-border);
+  border-radius: 6px;
+  background: var(--dbd-surface);
+  color: var(--dbd-text);
+  font: inherit;
+  min-width: 0;
+}
+.dbd-editor textarea {
+  height: auto;
+  min-height: 64px;
+  padding: 6px 8px;
+  resize: vertical;
+}
+.dbd-editor-input:focus-visible,
+.dbd-editor select:focus-visible,
+.dbd-editor textarea:focus-visible,
+.dbd-editor button:focus-visible {
+  outline: 2px solid var(--dbd-editor-accent);
+  outline-offset: 1px;
+}
+.dbd-editor-btn {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--dbd-border);
+  border-radius: 6px;
+  background: var(--dbd-surface);
+  color: var(--dbd-text);
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.dbd-editor-btn:hover:not(:disabled) {
+  border-color: var(--dbd-editor-accent);
+}
+.dbd-editor-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.dbd-editor-btn--primary {
+  background: var(--dbd-editor-accent);
+  border-color: var(--dbd-editor-accent);
+  color: #fff;
+}
+.dbd-editor-btn--danger {
+  color: var(--dbd-danger);
+}
+.dbd-editor-heading {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.dbd-editor-hint,
+.dbd-editor-muted {
+  color: var(--dbd-text-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.dbd-editor-hint {
+  margin: 0 0 8px;
+}
+.dbd-editor-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.dbd-editor-field > span {
+  font-size: 12px;
+  color: var(--dbd-text-muted);
+}
+.dbd-editor-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.dbd-editor-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+}
+.dbd-editor-error {
+  padding: 8px 16px;
+  background: color-mix(in srgb, var(--dbd-danger) 10%, var(--dbd-surface));
+  color: var(--dbd-danger);
+}
+
+/* ── 툴바 ─────────────────────── */
+.dbd-editor-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  background: var(--dbd-surface);
+  border-bottom: 1px solid var(--dbd-border);
+}
+.dbd-editor-toolbar__title {
+  flex: 0 1 320px;
+  font-weight: 600;
+}
+.dbd-editor-toolbar__group {
+  display: flex;
+  gap: 4px;
+}
+.dbd-editor-toolbar__status {
+  margin-left: auto;
+  color: var(--dbd-text-muted);
+  font-size: 12px;
+}
+.dbd-editor-segment {
+  display: inline-flex;
+  border: 1px solid var(--dbd-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.dbd-editor-segment button {
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  background: var(--dbd-surface);
+  color: var(--dbd-text);
+  font: inherit;
+  cursor: pointer;
+}
+.dbd-editor-segment button[aria-checked='true'] {
+  background: var(--dbd-editor-accent);
+  color: #fff;
+}
+
+/* ── 본문 3단 ─────────────────────── */
+.dbd-editor-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr) 300px;
+}
+.dbd-editor-sidebar,
+.dbd-editor-inspector {
+  min-height: 0;
+  overflow: auto;
+  padding: 12px;
+  background: var(--dbd-surface);
+}
+.dbd-editor-sidebar {
+  border-right: 1px solid var(--dbd-border);
+}
+.dbd-editor-inspector {
+  border-left: 1px solid var(--dbd-border);
+}
+.dbd-editor-sidebar > .dbd-editor-input {
+  width: 100%;
+  margin-bottom: 8px;
+}
+.dbd-editor-preview {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px;
+}
+
+/* ── 템플릿 목록 ─────────────────────── */
+.dbd-editor-templates h3 {
+  margin: 10px 0 6px;
+  font-size: 12px;
+  color: var(--dbd-text-muted);
+}
+.dbd-editor-templates ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dbd-editor-template {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  padding: 4px;
+  border: 1px solid var(--dbd-border);
+  border-radius: 6px;
+  background: var(--dbd-surface);
+  color: var(--dbd-text);
+  font: inherit;
+  font-size: 11px;
+  cursor: grab;
+}
+.dbd-editor-template:hover {
+  border-color: var(--dbd-editor-accent);
+  background: color-mix(in srgb, var(--dbd-editor-accent) 8%, var(--dbd-surface));
+}
+.dbd-editor-template__thumb {
+  display: block;
+  width: 72px;
+  height: 48px;
+}
+.dbd-editor-template__thumb svg {
+  width: 100%;
+  height: 100%;
+}
+.dbd-editor-template__label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── 캔버스 ─────────────────────── */
+.dbd-editor-canvas {
+  min-height: 0;
+  overflow: auto;
+  /* 오른쪽 끝 위젯의 크기 조절 손잡이가 몇 px 밖으로 나가 가로 스크롤이 생기지 않게 */
+  overflow-x: hidden;
+  background: var(--dbd-bg);
+}
+.dbd-editor-surface {
+  position: relative;
+}
+.dbd-editor-gridlines {
+  position: absolute;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+}
+.dbd-editor-surface .react-grid-layout {
+  user-select: none;
+}
+.dbd-editor-item {
+  /* RGL이 위치를 잡는다. 안의 위젯은 크기를 채운다 */
+  display: flex;
+}
+.dbd-editor-item > .dbd-widget {
+  flex: 1;
+}
+.dbd-editor-item.react-grid-placeholder,
+.dbd-editor-surface .react-grid-placeholder {
+  background: var(--dbd-editor-accent);
+  opacity: 0.18;
+  border-radius: var(--dbd-radius);
+}
+.dbd-editor-shield {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--dbd-radius);
+  cursor: move;
+}
+.dbd-editor-shield:hover {
+  box-shadow: inset 0 0 0 1px var(--dbd-editor-accent);
+}
+.dbd-editor-shield[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px var(--dbd-editor-accent);
+}
+.dbd-editor-shield__hint {
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--dbd-surface);
+  color: var(--dbd-text-muted);
+  font-size: 12px;
+  pointer-events: none;
+}
+.dbd-editor-item .react-resizable-handle {
+  z-index: 3;
+}
+
+/* ── 시작 화면 ─────────────────────── */
+.dbd-editor-start {
+  padding: 24px;
+  overflow: auto;
+}
+.dbd-editor-start__title {
+  width: min(360px, 100%);
+  margin-bottom: 8px;
+}
+.dbd-editor-start__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dbd-editor-start__item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--dbd-border);
+  border-radius: 8px;
+  background: var(--dbd-surface);
+  color: var(--dbd-text);
+  font: inherit;
+  cursor: pointer;
+}
+.dbd-editor-start__item:hover {
+  border-color: var(--dbd-editor-accent);
+}
+.dbd-editor-start__preview {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 3px;
+  height: 72px;
+  padding: 4px;
+  border-radius: 4px;
+  background: var(--dbd-bg);
+}
+.dbd-editor-start__preview > span {
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--dbd-editor-accent) 30%, var(--dbd-surface));
+}
+
+/* ── 속성 탭 ─────────────────────── */
+.dbd-editor-tabs {
+  display: flex;
+  gap: 2px;
+  margin: 0 0 12px;
+  border-bottom: 1px solid var(--dbd-border);
+}
+.dbd-editor-tabs button {
+  padding: 6px 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  color: var(--dbd-text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+.dbd-editor-tabs button[aria-selected='true'] {
+  border-bottom-color: var(--dbd-editor-accent);
+  color: var(--dbd-text);
+  font-weight: 600;
+}
+
+/* ── 데이터 탭 ─────────────────────── */
+.dbd-editor-data select {
+  width: 100%;
+}
+.dbd-editor-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 4px 0 12px;
+}
+.dbd-editor-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px dashed var(--dbd-border);
+  border-radius: 6px;
+}
+.dbd-editor-slot[data-over='ok'] {
+  border-color: var(--dbd-editor-accent);
+  border-style: solid;
+  background: color-mix(in srgb, var(--dbd-editor-accent) 8%, transparent);
+}
+.dbd-editor-slot[data-over='no'] {
+  border-color: var(--dbd-danger);
+}
+.dbd-editor-slot__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dbd-editor-slot__label {
+  font-weight: 600;
+}
+.dbd-editor-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dbd-editor-chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  height: 24px;
+  padding: 0 2px 0 8px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--dbd-editor-accent) 14%, transparent);
+}
+.dbd-editor-chip__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dbd-editor-chip button,
+.dbd-editor-icon-btn {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 11px;
+  background: none;
+  color: var(--dbd-text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+.dbd-editor-chip button:hover:not(:disabled),
+.dbd-editor-icon-btn:hover {
+  color: var(--dbd-text);
+  background: color-mix(in srgb, var(--dbd-text) 10%, transparent);
+}
+.dbd-editor-chip button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.dbd-editor-data .dbd-editor-slot__add {
+  height: 26px;
+  color: var(--dbd-text-muted);
+}
+.dbd-editor-tabpanel .dbd-editor-error {
+  margin: 0 0 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.dbd-editor-tabpanel .dbd-editor-issues {
+  margin-bottom: 12px;
+  padding-left: 24px;
+}
+.dbd-editor-columns {
+  margin: 0 0 12px;
+}
+.dbd-editor-columns summary {
+  cursor: pointer;
+  color: var(--dbd-text-muted);
+  font-size: 12px;
+}
+.dbd-editor-columns ul {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dbd-editor-column {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px;
+  border-left: 3px solid var(--dbd-border);
+  border-radius: 4px;
+  background: var(--dbd-surface);
+  cursor: grab;
+}
+.dbd-editor-column[data-role='measure'] {
+  border-left-color: var(--dbd-editor-accent);
+}
+.dbd-editor-column:hover {
+  background: color-mix(in srgb, var(--dbd-text) 6%, transparent);
+}
+.dbd-editor-row {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.dbd-editor-data .dbd-editor-row select {
+  flex: 1 1 0;
+  width: auto;
+}
+
+/* ── 스타일 탭(자동 폼) ─────────────────────── */
+.dbd-editor-form select {
+  width: 100%;
+}
+.dbd-editor-group {
+  margin: 0 0 6px;
+  border-bottom: 1px solid var(--dbd-border);
+}
+.dbd-editor-group > summary {
+  padding: 6px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dbd-editor-group[open] > summary {
+  margin-bottom: 6px;
+}
+.dbd-editor-field__head,
+.dbd-editor-field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 22px;
+}
+.dbd-editor-field__head > label {
+  font-size: 12px;
+  color: var(--dbd-text-muted);
+}
+.dbd-editor-field-row {
+  margin-bottom: 8px;
+}
+.dbd-editor-field-row .dbd-editor-check {
+  margin: 0;
+}
+.dbd-editor-fieldset {
+  margin: 0 0 10px;
+  padding: 6px 8px 0;
+  border: 1px solid var(--dbd-border);
+  border-radius: 6px;
+  min-width: 0;
+}
+.dbd-editor-fieldset > legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.dbd-editor-color {
+  width: 36px;
+  height: 26px;
+  padding: 0 2px;
+  border: 1px solid var(--dbd-border);
+  border-radius: 4px;
+  background: var(--dbd-surface);
+  cursor: pointer;
+}
+.dbd-editor-colors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.dbd-editor-colors__item {
+  display: inline-flex;
+  align-items: center;
+}
+.dbd-editor-colors .dbd-editor-btn {
+  height: 26px;
+  padding: 0 8px;
+}
+.dbd-editor-format {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dbd-editor-format__more {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+.dbd-editor-format__more label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+  color: var(--dbd-text-muted);
+}
+.dbd-editor .dbd-editor-json {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.dbd-editor-json[aria-invalid='true'] {
+  border-color: var(--dbd-danger);
+}
+.dbd-editor-field-error {
+  margin: 0;
+  color: var(--dbd-danger);
+  font-size: 12px;
+}
+
+/* ── 필터·연동 탭 ─────────────────────── */
+.dbd-editor-links select {
+  width: 100%;
+}
+.dbd-editor-subheading {
+  margin: 4px 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.dbd-editor-targets {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dbd-editor-target {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  border: 1px solid var(--dbd-border);
+  border-radius: 6px;
+}
+.dbd-editor-target[data-on] {
+  border-color: var(--dbd-editor-accent);
+}
+.dbd-editor-targets .dbd-editor-check {
+  margin: 0;
+  flex-wrap: wrap;
+}
+.dbd-editor-targets .dbd-editor-muted {
+  margin-left: auto;
+}
+.dbd-editor-links .dbd-editor-row .dbd-editor-check {
+  flex: none;
+  font-size: 12px;
+}
+.dbd-editor-links .dbd-editor-row select {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+}
+.dbd-editor-interaction {
+  padding-bottom: 8px;
+}
+.dbd-editor-interaction > .dbd-editor-row {
+  margin-bottom: 8px;
+}
+.dbd-editor-incoming {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12px;
+}
+.dbd-editor-link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--dbd-editor-accent);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ── 저장 전 점검 ─────────────────────── */
+.dbd-editor-issues-badge[data-level='error'] {
+  border-color: var(--dbd-danger);
+  color: var(--dbd-danger);
+}
+.dbd-editor-issues-badge[data-level='warning'] {
+  border-color: var(--dbd-warning, #d97706);
+}
+.dbd-editor-issues-panel {
+  max-height: 180px;
+  overflow: auto;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--dbd-border);
+  background: var(--dbd-surface);
+}
+.dbd-editor-issues-panel__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.dbd-editor-issues-panel__head .dbd-editor-icon-btn {
+  margin-left: auto;
+}
+.dbd-editor-issues-panel ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dbd-editor-issues-panel li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.dbd-editor-issue__level {
+  flex: none;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--dbd-danger);
+}
+.dbd-editor-issues-panel li[data-level='warning'] .dbd-editor-issue__level {
+  background: var(--dbd-warning, #d97706);
+}
+.dbd-editor-issues-panel .dbd-editor-link-btn {
+  text-align: left;
+}
+.dbd-editor-shield[data-issue='error'] {
+  box-shadow: inset 0 0 0 2px var(--dbd-danger);
+}
+.dbd-editor-shield[data-issue='error'][aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px var(--dbd-editor-accent), inset 0 0 0 4px var(--dbd-danger);
+}
+
+/* ── 저장된 대시보드 ─────────────────────── */
+.dbd-editor-saved {
+  padding: 24px 24px 0;
+  background: var(--dbd-bg);
+  color: var(--dbd-text);
+  font-size: 13px;
+}
+.dbd-editor-saved__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dbd-editor-saved__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--dbd-border);
+  border-radius: 8px;
+  background: var(--dbd-surface);
+  color: var(--dbd-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.dbd-editor-saved__item:hover:not(:disabled) {
+  border-color: var(--dbd-editor-accent);
+}
+.dbd-editor-saved .dbd-editor-error {
+  margin-top: 8px;
+  border-radius: 6px;
+}
+.dbd-editor-saved .dbd-editor-error ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+.dbd-editor-saved__entry {
+  position: relative;
+}
+.dbd-editor-saved__entry .dbd-editor-saved__item {
+  padding-right: 32px;
+}
+.dbd-editor-saved__remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+.dbd-editor-saved__remove:hover:not(:disabled) {
+  color: var(--dbd-danger);
+}
+.dbd-editor-saved__confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--dbd-danger);
+  border-radius: 8px;
+  background: var(--dbd-surface);
+}
+.dbd-editor-saved__confirm .dbd-editor-actions {
+  margin: 0;
+}
+
+.dbd-editor-saved__entry[data-highlight] .dbd-editor-saved__item {
+  border-color: var(--dbd-editor-accent, var(--dbd-series-1));
+  box-shadow: 0 0 0 1px var(--dbd-editor-accent, var(--dbd-series-1));
+}

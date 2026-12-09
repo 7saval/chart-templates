@@ -67,6 +67,10 @@ export function describeDatasetAdapterContract(name: string, setup: Setup) {
       it('lte (숫자)', async () => expect(await ids([f('amount', 'lte', [200])])).toEqual([1, 2]))
       it('between (날짜, 양끝 포함)', async () =>
         expect(await ids([f('orderDate', 'between', ['2026-02-03', '2026-03-15'])])).toEqual([3, 4, 5, 6]))
+      it('날짜는 값의 정밀도로 비교한다: 월 단위 between', async () =>
+        expect(await ids([f('orderDate', 'between', ['2026-02', '2026-03'])])).toEqual([3, 4, 5, 6, 7]))
+      it('날짜는 값의 정밀도로 비교한다: 월 단위 eq', async () =>
+        expect(await ids([f('orderDate', 'eq', ['2026-01'])])).toEqual([1, 2]))
       it('여러 필터는 AND', async () =>
         expect(await ids([f('region', 'eq', ['서울']), f('amount', 'gte', [200])])).toEqual([2, 6]))
       it('다른 데이터셋 target 필터는 무시', async () => {

@@ -1,28 +1,49 @@
 import { useMemo, useState } from 'react'
 import type { WidgetEvent } from '@dashboard/core'
 import { DashboardProvider, DashboardViewer } from '@dashboard/react'
-import { createRestDatasetAdapter } from '@dashboard/mocks'
+import { createRestDatasetAdapter, createRestStorageAdapter } from '@dashboard/mocks'
 import { registry } from './widgets'
 import { salesDashboard, serverDashboard } from './samples'
+import { galleryDashboard } from './samples/gallery'
+import { basicsDashboard } from './samples/basics'
+import { templatesDashboard } from './samples/templates'
+import { perfDashboard } from './samples/perf'
+import { TemplateCatalog } from './TemplateCatalog'
+import { EditorTab } from './EditorTab'
+import { ToastProvider } from './toast'
+import hostileCss from './hostile.css?inline'
 
-type Tab = 'sales' | 'server' | 'both' | 'json'
+type Tab = 'sales' | 'server' | 'gallery' | 'basics' | 'templates' | 'perf' | 'editor' | 'both' | 'json'
 
 const TABS: { id: Tab; label: string }[] = [
   { id: 'sales', label: '매출 현황' },
   { id: 'server', label: '서버 리소스' },
+  { id: 'gallery', label: '차트 갤러리' },
+  { id: 'basics', label: '기본 위젯' },
+  { id: 'templates', label: '템플릿 34종' },
+  { id: 'perf', label: '성능(30 위젯)' },
+  { id: 'editor', label: '편집기' },
   { id: 'both', label: '두 대시보드 동시(격리 확인)' },
   { id: 'json', label: 'Spec JSON 편집' },
 ]
 
 // REST 어댑터 → 브라우저 MSW worker(/api/*). 서버 없이 서버 모드와 같은 경로로 동작한다.
-const adapters = { dataset: createRestDatasetAdapter({ baseUrl: '/api' }) }
+// 저장소도 MSW 메모리라 새로고침하면 처음 샘플 상태로 돌아간다.
+const adapters = {
+  dataset: createRestDatasetAdapter({ baseUrl: '/api' }),
+  storage: createRestStorageAdapter({ baseUrl: '/api' }),
+}
 
 export function App() {
   const [tab, setTab] = useState<Tab>('sales')
   const [lastEvent, setLastEvent] = useState<WidgetEvent | null>(null)
+  // 호스트 CSS 충돌 시험: 거친 전역 요소 스타일을 붙여도 대시보드 안은 그대로여야 한다(?hostile=1로도 켬)
+  const [hostile, setHostile] = useState(() => new URLSearchParams(location.search).has('hostile'))
 
   return (
     <DashboardProvider adapters={adapters} widgets={registry}>
+      <ToastProvider />
+      {hostile && <style data-testid="hostile-css">{hostileCss}</style>}
       <div className="pg-app">
         <header className="pg-header">
           <h1>Dashboard Playground</h1>
@@ -33,11 +54,24 @@ export function App() {
               </button>
             ))}
           </nav>
+          <label className="pg-hostile" title="CMS·관리자 템플릿류의 전역 요소 스타일(src/hostile.css)을 페이지에 붙입니다">
+            <input type="checkbox" checked={hostile} onChange={(e) => setHostile(e.target.checked)} />
+            호스트 CSS 충돌 시험
+          </label>
         </header>
 
         <main className="pg-main">
           {tab === 'sales' && <DashboardViewer spec={salesDashboard} onEvent={setLastEvent} />}
           {tab === 'server' && <DashboardViewer spec={serverDashboard} onEvent={setLastEvent} />}
+          {tab === 'gallery' && <DashboardViewer spec={galleryDashboard} onEvent={setLastEvent} />}
+          {tab === 'basics' && <DashboardViewer spec={basicsDashboard} onEvent={setLastEvent} />}
+          {tab === 'templates' && (
+            <>
+              <TemplateCatalog />
+              <DashboardViewer spec={templatesDashboard} onEvent={setLastEvent} />
+            </>
+          )}
+          {tab === 'perf' && <DashboardViewer spec={perfDashboard} onEvent={setLastEvent} />}
           {tab === 'both' && (
             <div className="pg-both">
               <section>
@@ -50,6 +84,7 @@ export function App() {
               </section>
             </div>
           )}
+          {tab === 'editor' && <EditorTab />}
           {tab === 'json' && <JsonEditor />}
         </main>
 

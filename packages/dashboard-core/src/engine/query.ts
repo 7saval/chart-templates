@@ -25,17 +25,22 @@ function isActive(operator: FilterSpec['operator'], values: unknown[]): boolean 
  * 1. params = Spec.params ← 런타임 params ← asParam 필터 값
  * 2. 전역 필터: 이 위젯 데이터셋을 대상으로 하는 것만, 해당 target으로 좁혀 전달
  * 3. 인터랙션 필터: 이 위젯을 target으로 하는 filter 인터랙션의 선택 값
+ *
+ * 필터 위젯(type 'filter')은 자기 필터(options.filterId)를 적용하지 않는다.
+ * 선택지를 데이터셋에서 읽어올 때, 고른 값 때문에 선택지가 줄어들지 않게 하기 위해서다.
  */
 export function buildQueryRequest(spec: DashboardSpec, widgetId: string, state: RuntimeState): QueryRequest | null {
   const widget = findWidget(spec, widgetId)
   const binding = widget?.binding
   if (!binding) return null
   const { datasetId } = binding
+  const ownFilterId = widget.type === 'filter' ? widget.options.filterId : undefined
 
   const params: Record<string, unknown> = { ...spec.params, ...state.params }
   const filters: FilterSpec[] = []
 
   for (const f of spec.filters) {
+    if (f.id === ownFilterId) continue
     const values = state.filterValues[f.id] ?? f.values
     if (!isActive(f.operator, values)) continue
     for (const t of f.targets) {
@@ -81,6 +86,20 @@ export function getHighlights(spec: DashboardSpec, widgetId: string, state: Runt
     if (it.action.type !== 'highlight' || !it.action.targetWidgetIds.includes(widgetId)) continue
     const values = state.selections[it.id]
     if (values && values.length > 0) out.push({ field: it.action.field, values })
+  }
+  return out
+}
+
+/**
+ * 이 위젯이 소스인 인터랙션의 현재 선택 값. 소스 위젯이 "무엇이 선택됐는지" 표시하는 데 쓴다.
+ * field는 소스 데이터 기준(sourceField ?? field).
+ */
+export function getSourceSelections(spec: DashboardSpec, widgetId: string, state: RuntimeState): Highlight[] {
+  const out: Highlight[] = []
+  for (const it of spec.interactions) {
+    if (it.source.widgetId !== widgetId) continue
+    const values = state.selections[it.id]
+    if (values && values.length > 0) out.push({ field: it.action.sourceField ?? it.action.field, values })
   }
   return out
 }

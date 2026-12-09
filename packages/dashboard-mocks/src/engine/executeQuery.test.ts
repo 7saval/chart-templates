@@ -40,4 +40,15 @@ describe('executeQuery', () => {
     const res = executeQuery(contractDataset(), { ...base, slots: { y: ['amount', 'qty'] }, aggregation: 'sum' })
     expect(res.rows).toEqual([{ amount: 3600, qty: 36 }])
   })
+
+  it('날짜 값(일)은 같은 날의 모든 시각과 같다', () => {
+    const ds = contractDataset()
+    ds.rows = ds.rows.map((r, i) => ({ ...r, orderDate: `2026-01-0${(i % 3) + 1}T${String(i * 3).padStart(2, '0')}:00:00` }))
+    const res = executeQuery(ds, {
+      ...base,
+      slots: { x: ['id'] },
+      filters: [{ id: 'd', name: 'd', operator: 'between', values: ['2026-01-02', '2026-01-02'], targets: [{ datasetId: DS, field: 'orderDate' }] }],
+    })
+    expect(res.rows.map((r) => r.id)).toEqual([2, 5, 8])
+  })
 })
