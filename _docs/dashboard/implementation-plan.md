@@ -23,9 +23,9 @@
 - lint 규칙 신설: `packages` → `apps` import 금지, `server/` ↔ 프론트 import 금지
 
 **완료 기준**
-- [ ] `pnpm install`, `pnpm --filter dl-ops build`, Storybook 실행이 이동 전과 같이 동작
-- [ ] `packages` → `apps` import 시 lint가 실패하는 것을 확인
-- [ ] README에 커밋 금지 목록이 있음
+- [x] `pnpm install`, `pnpm --filter dl-ops build`, Storybook 실행이 이동 전과 같이 동작
+- [x] `packages` → `apps` import 시 lint가 실패하는 것을 확인
+- [x] README에 커밋 금지 목록이 있음
 
 ## 3. P1 — core + playground
 
@@ -37,8 +37,8 @@
 **완료 기준**
 - [ ] Spec JSON을 로드해 마이그레이션 → zod 검증 → 뷰어 렌더까지 playground에서 동작(서버 없이)
 - [ ] 한 페이지에 대시보드 2개를 띄워도 store가 섞이지 않음(인스턴스 격리)
-- [ ] 계약 테스트 스위트가 MSW 레퍼런스 어댑터를 통과
-- [ ] `core` 단위 테스트 통과
+- [x] 계약 테스트 스위트가 MSW 레퍼런스 어댑터를 통과
+- [x] `core` 단위 테스트 통과
 
 ## 4. P2 — 위젯·그리드·편집기
 
