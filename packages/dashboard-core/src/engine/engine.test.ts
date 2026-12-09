@@ -89,6 +89,20 @@ describe('buildQueryRequest', () => {
     expect(buildQueryRequest(s, 'w1', setFilterValue(createRuntimeState(), 'region', [1, 9]))!.filters).toHaveLength(1)
   })
 
+  it('필터 위젯은 자기 필터를 적용하지 않고, 다른 필터는 적용한다', () => {
+    const s = withSpec((d) => {
+      d.filters.push({ id: 'product', name: '상품', operator: 'eq', values: [], targets: [{ datasetId: 'sales', field: 'product' }] })
+      // 지역 필터 위젯이 선택지를 데이터셋에서 읽는다
+      d.slides[0].widgets[2].binding = { datasetId: 'sales', slots: { category: ['region'] }, aggregation: 'count' }
+    })
+    let state = setFilterValue(createRuntimeState(), 'region', ['서울'])
+    state = setFilterValue(state, 'product', ['노트북'])
+    const req = buildQueryRequest(s, 'w3', state)!
+    expect(req.filters.map((f) => f.id)).toEqual(['product'])
+    // 일반 위젯에는 둘 다 걸린다
+    expect(buildQueryRequest(s, 'w1', state)!.filters.map((f) => f.id)).toEqual(['region', 'product'])
+  })
+
   it('인터랙션 선택은 target 위젯에만 필터로 걸린다(소스는 영향 없음)', () => {
     const state = applyWidgetEvent(spec, createRuntimeState(), { widgetId: 'w1', event: 'itemClick', datum: { month: '2026-03', amount: 10 } })
     expect(buildQueryRequest(spec, 'w1', state)!.filters).toEqual([])
