@@ -19,4 +19,8 @@ export default defineConfig([globalIgnores(['dist', 'storybook-static']), {
   languageOptions: {
     globals: globals.browser,
   },
+}, {
+  // shadcn 생성 컴포넌트는 variants 등을 함께 export한다
+  files: ['src/components/ui/**/*.{ts,tsx}'],
+  rules: { 'react-refresh/only-export-components': 'off' },
 }, ...storybook.configs["flat/recommended"]])
