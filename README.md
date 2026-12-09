@@ -1,75 +1,39 @@
-# React + TypeScript + Vite
+# chart-templates
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+범용 대시보드 SDK 모노레포. 계획은 `_docs/dashboard/implementation-plan.md`, 요구사항 근거는 `_docs/dashboard/clone-analysis.md` 참고.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 구조
 
 ```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+apps/
+  dl-ops/            # 기존 DL OPS 화면 (예시 호스트 1, Storybook 포함)
+  # playground/      # (P1) MSW 어댑터 단독 실행 앱
+packages/            # (P1~) dashboard-core / react / widgets / grid / mocks
+server/              # (P3) Dashboard Server (Spring Boot, pnpm 워크스페이스 제외)
+tools/storydoc-ai/   # Storybook 문서 생성 CLI (npm, 별도 의존성)
 ```
+
+## 명령어
+
+```bash
+pnpm install
+pnpm dev                  # apps/dl-ops 개발 서버
+pnpm build                # 전체 빌드
+pnpm lint                 # 앱 lint + packages 경계 규칙
+pnpm storybook            # apps/dl-ops Storybook (:6006)
+```
+
+## 의존 규칙
+
+- `packages/*`는 `apps/*`를 import할 수 없다 (루트 `eslint.config.js`의 `no-restricted-imports`로 강제).
+- `server/`와 프론트 패키지는 서로 import하지 않는다. 계약은 REST 명세뿐이다.
+- 외부 접점은 어댑터(Dataset·Storage·Auth)뿐이다.
+
+## 커밋 금지 목록 (개인 레포)
+
+아래는 이 레포에 **절대 커밋하지 않는다.**
+
+- 회사 소스 코드(`frontend-mono` 등)의 복사본·발췌
+- DB 접속정보, 계정/비밀번호, 토큰, `.env` 파일(`.env.example`만 허용)
+- 회사 데이터 샘플·덤프·스크린샷 (샘플 데이터는 직접 만든 가상 데이터만)
+- B**5 SDK 파일·지도 자산 등 외부 제품의 코드·자산
