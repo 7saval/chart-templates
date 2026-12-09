@@ -15,6 +15,23 @@ export function columnLabel(data: QueryResult, name: string): string {
   return data.columns.find((c: ColumnMeta) => c.name === name)?.label ?? name
 }
 
+/**
+ * 카테고리 축 라벨 포맷. date 컬럼은 시각이 있으면 'MM-DD HH:mm', 없으면 그대로(YYYY-MM-DD).
+ * ISO 문자열을 그대로 쓰면 라벨이 길어 플롯 영역이 눌린다.
+ */
+export function categoryFormatter(data: QueryResult, field: string | undefined): (v: unknown) => string {
+  const col = field ? data.columns.find((c) => c.name === field) : undefined
+  if (col?.dataType !== 'date') return (v) => String(v ?? '')
+  return (v) => {
+    const s = String(v ?? '')
+    if (!s.includes('T')) return s
+    const d = new Date(s)
+    if (Number.isNaN(d.getTime())) return s
+    const p = (n: number) => String(n).padStart(2, '0')
+    return `${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`
+  }
+}
+
 export function slot(slots: Record<string, string[]>, name: string): string[] {
   return slots[name] ?? []
 }

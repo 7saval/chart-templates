@@ -4,12 +4,14 @@ import { DashboardProvider, DashboardViewer } from '@dashboard/react'
 import { createRestDatasetAdapter } from '@dashboard/mocks'
 import { registry } from './widgets'
 import { salesDashboard, serverDashboard } from './samples'
+import { galleryDashboard } from './samples/gallery'
 
-type Tab = 'sales' | 'server' | 'both' | 'json'
+type Tab = 'sales' | 'server' | 'gallery' | 'both' | 'json'
 
 const TABS: { id: Tab; label: string }[] = [
   { id: 'sales', label: '매출 현황' },
   { id: 'server', label: '서버 리소스' },
+  { id: 'gallery', label: '차트 갤러리' },
   { id: 'both', label: '두 대시보드 동시(격리 확인)' },
   { id: 'json', label: 'Spec JSON 편집' },
 ]
@@ -38,6 +40,7 @@ export function App() {
         <main className="pg-main">
           {tab === 'sales' && <DashboardViewer spec={salesDashboard} onEvent={setLastEvent} />}
           {tab === 'server' && <DashboardViewer spec={serverDashboard} onEvent={setLastEvent} />}
+          {tab === 'gallery' && <DashboardViewer spec={galleryDashboard} onEvent={setLastEvent} />}
           {tab === 'both' && (
             <div className="pg-both">
               <section>

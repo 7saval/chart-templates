@@ -140,7 +140,22 @@ describe('chartOptionsSchema', () => {
 })
 
 describe('buildChartOption', () => {
-  it('미구현 kind는 UnsupportedChartError', () => {
-    expect(() => buildChartOption({ kind: 'gauge' }, input({ value: ['amount'] }))).toThrow(UnsupportedChartError)
+  it('알 수 없는 kind는 UnsupportedChartError', () => {
+    expect(() => buildChartOption({ kind: 'nope' } as never, input({}))).toThrow(UnsupportedChartError)
+  })
+})
+
+describe('카테고리 라벨', () => {
+  it('date 컬럼의 ISO 시각은 MM-DD HH:mm로 줄인다', () => {
+    const d: QueryResult = {
+      truncated: false,
+      columns: [
+        { name: 'ts', label: '시각', dataType: 'date', role: 'dimension' },
+        { name: 'v', label: '값', dataType: 'number', role: 'measure' },
+      ],
+      rows: [{ ts: '2026-12-01T09:05:00', v: 1 }],
+    }
+    const opt = build({ kind: 'line' }, { data: d, slots: { category: ['ts'], value: ['v'] }, highlights: [] })
+    expect(opt.xAxis.data).toEqual(['12-01 09:05'])
   })
 })

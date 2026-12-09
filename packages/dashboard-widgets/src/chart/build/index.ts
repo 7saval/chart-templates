@@ -3,15 +3,27 @@ import type { ChartKind, ChartOptions } from '../options'
 import type { ChartInput } from '../prepare'
 import { buildCartesian } from './cartesian'
 import { buildPie } from './pie'
+import { buildScatter } from './scatter'
+import { buildCombo } from './combo'
+import { buildRadar } from './radar'
+import { buildGauge } from './gauge'
+import { buildPyramid, buildTreemap } from './hierarchy'
 
 type Builder = (o: ChartOptions, input: ChartInput) => EChartsOption
 
-const BUILDERS: Partial<Record<ChartKind, Builder>> = {
+const BUILDERS: Record<ChartKind, Builder> = {
   line: buildCartesian,
   column: buildCartesian,
   bar: buildCartesian,
   area: buildCartesian,
   pie: buildPie,
+  bubble: buildScatter,
+  plot: buildScatter,
+  combo: buildCombo,
+  radar: buildRadar,
+  gauge: buildGauge,
+  treemap: buildTreemap,
+  pyramid: buildPyramid,
 }
 
 export class UnsupportedChartError extends Error {}

@@ -1,7 +1,7 @@
 import type { EChartsOption, SeriesOption } from 'echarts'
 import { createFormatter } from '../../format'
 import { variantOf, type ChartOptions } from '../options'
-import { categorySeries, toPercent, type ChartInput } from '../prepare'
+import { categoryFormatter, categorySeries, firstSlot, toPercent, type ChartInput } from '../prepare'
 import { baseOption, gridFor, labelOption, markers } from './common'
 
 /** 포인트가 이보다 많으면 large 모드(A.2: 라인 3,000점) */
@@ -19,7 +19,7 @@ export function buildCartesian(o: ChartOptions, input: ChartInput): EChartsOptio
   const series = percent ? toPercent(prepared.series) : prepared.series
   const valueFmt = percent ? { preset: 'percent' as const, decimals: 1 } : o.valueFormat
   const fmt = createFormatter(valueFmt ?? o.valueAxis?.format)
-  const catFmt = (v: unknown) => String(v ?? '')
+  const catFmt = categoryFormatter(input.data, firstSlot(input.slots, 'category'))
   const large = prepared.categories.length > LARGE_THRESHOLD
 
   const categoryAxis = {
