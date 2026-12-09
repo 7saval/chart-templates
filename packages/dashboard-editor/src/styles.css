@@ -1,5 +1,87 @@
 /* @dashboard/editor 스타일. 접두사 dbd-editor-, 색은 --dbd-* 토큰 */
-@import 'react-grid-layout/css/styles.css';
+
+/*
+ * react-grid-layout 기본 스타일. 라이브러리 CSS를 그대로 @import 하면 .react-grid-item 등이 전역에 걸려
+ * 호스트가 쓰는 react-grid-layout(다른 버전)까지 바꾼다. 필요한 규칙만 편집기 캔버스(.dbd-editor-surface) 안으로 한정했다.
+ * 크기 조절 손잡이는 우하단(se)·오른쪽(e)·아래(s)만 쓴다(Canvas resizeConfig).
+ */
+.dbd-editor-surface .react-grid-layout {
+  position: relative;
+  transition: height 200ms ease;
+}
+.dbd-editor-surface .react-grid-item {
+  transition: all 200ms ease;
+  transition-property: left, top, width, height;
+}
+.dbd-editor-surface .react-grid-item img {
+  pointer-events: none;
+  user-select: none;
+}
+.dbd-editor-surface .react-grid-item.cssTransforms {
+  transition-property: transform, width, height;
+}
+.dbd-editor-surface .react-grid-item.resizing {
+  transition: none;
+  z-index: 1;
+  will-change: width, height;
+}
+.dbd-editor-surface .react-grid-item.react-draggable-dragging {
+  transition: none;
+  z-index: 3;
+  will-change: transform;
+}
+.dbd-editor-surface .react-grid-item.dropping {
+  visibility: hidden;
+}
+.dbd-editor-surface .react-grid-item.react-grid-placeholder {
+  transition-duration: 100ms;
+  z-index: 2;
+  user-select: none;
+}
+.dbd-editor-surface .react-grid-item.react-grid-placeholder.placeholder-resizing {
+  transition: none;
+}
+.dbd-editor-surface .react-grid-item > .react-resizable-handle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  opacity: 0;
+}
+.dbd-editor-surface .react-grid-item:hover > .react-resizable-handle {
+  opacity: 1;
+}
+.dbd-editor-surface .react-grid-item > .react-resizable-handle::after {
+  content: '';
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 5px;
+  height: 5px;
+  border-right: 2px solid rgba(0, 0, 0, 0.4);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.4);
+}
+.dbd-editor-surface .react-resizable-hide > .react-resizable-handle {
+  display: none;
+}
+.dbd-editor-surface .react-grid-item > .react-resizable-handle-se {
+  bottom: 0;
+  right: 0;
+  cursor: se-resize;
+}
+.dbd-editor-surface .react-grid-item > .react-resizable-handle-e {
+  top: 50%;
+  right: 0;
+  margin-top: -10px;
+  cursor: ew-resize;
+  transform: rotate(315deg);
+}
+.dbd-editor-surface .react-grid-item > .react-resizable-handle-s {
+  bottom: 0;
+  left: 50%;
+  margin-left: -10px;
+  cursor: ns-resize;
+  transform: rotate(45deg);
+}
 
 .dbd-editor {
   --dbd-editor-accent: var(--dbd-series-1);

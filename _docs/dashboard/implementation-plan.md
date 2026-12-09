@@ -45,14 +45,14 @@
 - `dashboard-widgets`: 차트 12종·템플릿 34종(`clone-analysis.md` A.8 기준), 텍스트, 이미지, 필터
 - `dashboard-grid`: 정렬·페이징·가상화·푸터 집계
 - `DashboardEditor`: 격자 배치, 템플릿+슬롯 매핑 UI, 옵션 자동 폼, 저장
-- 스타일 격리(`dbd-` 접두사, CSS 변수 토큰, 컴파일 CSS 배포), PNG 캡처
+- 스타일 격리(`dbd-` 접두사, CSS 변수 토큰), PNG 캡처 — `style-and-capture.md`. 컴파일 CSS 배포는 패키지 빌드와 함께 6.1로 옮김
 - Playwright E2E: 편집기 핵심 흐름
 
 **완료 기준**
 - [ ] 노코드 흐름 ③ 대시보드 시작 ~ ⑧ 저장·재사용(레이아웃 템플릿 저장 제외)을 playground에서 수행
 - [ ] playground에 자체 샘플 대시보드 2~3개(데모·E2E용, B**5 예제 복제 아님)
 - [ ] 필터 위젯과 위젯 클릭이 다른 위젯에 반영됨(InteractionSpec)
-- [ ] 호스트 CSS와 충돌하지 않음을 playground에서 확인
+- [x] 호스트 CSS와 충돌하지 않음을 playground에서 확인 — "호스트 CSS 충돌 시험" 토글, E2E `style-isolation.spec.ts`
 - [x] 위젯 30개, 10,000행 성능 목표를 실측해 결과 기록(P2 말) — `perf-p2.md`, `pnpm perf`
 - [x] Playwright E2E 통과 (`pnpm test:e2e` — 편집기 생성·점검·저장·불러오기·삭제·실행취소)
 
@@ -81,7 +81,7 @@
 
 ## 6. P4 — 호스트 연결
 
-- 6.1 패키지 빌드와 `pnpm pack`, `exports`·`peerDependencies` 점검
+- 6.1 패키지 빌드와 `pnpm pack`, `exports`·`peerDependencies` 점검, 컴파일 CSS 배포(P2에서 옮김)
 - 6.2 `dl-ops`: 서버 모드로 기존 화면에 위젯 이식, 테마 토큰 주입 검증
 - 6.3 `apps/gateway`(`frontend-mono`): `HostApiDatasetAdapter` 구현, 기존 axios·인증·MSW 재사용
 - 6.4 호스트별 발견 사항을 이 문서에 기록

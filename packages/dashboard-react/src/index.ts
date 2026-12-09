@@ -1,5 +1,12 @@
 export { DashboardProvider, useDashboardContext, type DashboardProviderProps } from './provider'
-export { DashboardScope, DashboardViewer, type DashboardScopeProps, type DashboardViewerProps } from './viewer/DashboardViewer'
+export {
+  DashboardScope,
+  DashboardViewer,
+  type DashboardScopeProps,
+  type DashboardViewerHandle,
+  type DashboardViewerProps,
+} from './viewer/DashboardViewer'
+export { CAPTURE_IGNORE_ATTR, captureElement, downloadBlob, pngFileName, type CaptureOptions } from './capture'
 export { WidgetFrame } from './viewer/WidgetFrame'
 export {
   createWidgetRegistry,

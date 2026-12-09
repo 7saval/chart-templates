@@ -10,7 +10,9 @@ import { templatesDashboard } from './samples/templates'
 import { perfDashboard } from './samples/perf'
 import { TemplateCatalog } from './TemplateCatalog'
 import { EditorTab } from './EditorTab'
+import { CapturedViewer } from './CapturedViewer'
 import { ToastProvider } from './toast'
+import hostileCss from './hostile.css?inline'
 
 type Tab = 'sales' | 'server' | 'gallery' | 'basics' | 'templates' | 'perf' | 'editor' | 'both' | 'json'
 
@@ -36,10 +38,13 @@ const adapters = {
 export function App() {
   const [tab, setTab] = useState<Tab>('sales')
   const [lastEvent, setLastEvent] = useState<WidgetEvent | null>(null)
+  // 호스트 CSS 충돌 시험: 거친 전역 요소 스타일을 붙여도 대시보드 안은 그대로여야 한다(?hostile=1로도 켬)
+  const [hostile, setHostile] = useState(() => new URLSearchParams(location.search).has('hostile'))
 
   return (
     <DashboardProvider adapters={adapters} widgets={registry}>
       <ToastProvider />
+      {hostile && <style data-testid="hostile-css">{hostileCss}</style>}
       <div className="pg-app">
         <header className="pg-header">
           <h1>Dashboard Playground</h1>
@@ -50,20 +55,24 @@ export function App() {
               </button>
             ))}
           </nav>
+          <label className="pg-hostile" title="CMS·관리자 템플릿류의 전역 요소 스타일(src/hostile.css)을 페이지에 붙입니다">
+            <input type="checkbox" checked={hostile} onChange={(e) => setHostile(e.target.checked)} />
+            호스트 CSS 충돌 시험
+          </label>
         </header>
 
         <main className="pg-main">
-          {tab === 'sales' && <DashboardViewer spec={salesDashboard} onEvent={setLastEvent} />}
-          {tab === 'server' && <DashboardViewer spec={serverDashboard} onEvent={setLastEvent} />}
-          {tab === 'gallery' && <DashboardViewer spec={galleryDashboard} onEvent={setLastEvent} />}
-          {tab === 'basics' && <DashboardViewer spec={basicsDashboard} onEvent={setLastEvent} />}
+          {tab === 'sales' && <CapturedViewer spec={salesDashboard} onEvent={setLastEvent} />}
+          {tab === 'server' && <CapturedViewer spec={serverDashboard} onEvent={setLastEvent} />}
+          {tab === 'gallery' && <CapturedViewer spec={galleryDashboard} onEvent={setLastEvent} />}
+          {tab === 'basics' && <CapturedViewer spec={basicsDashboard} onEvent={setLastEvent} />}
           {tab === 'templates' && (
             <>
               <TemplateCatalog />
               <DashboardViewer spec={templatesDashboard} onEvent={setLastEvent} />
             </>
           )}
-          {tab === 'perf' && <DashboardViewer spec={perfDashboard} onEvent={setLastEvent} />}
+          {tab === 'perf' && <CapturedViewer spec={perfDashboard} onEvent={setLastEvent} />}
           {tab === 'both' && (
             <div className="pg-both">
               <section>

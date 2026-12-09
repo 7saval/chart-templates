@@ -1,8 +1,39 @@
 /*
  * 대시보드 기본 스타일. 모든 클래스는 dbd- 접두사, 색·간격은 CSS 변수 토큰.
  * 호스트는 .dbd-root(또는 상위)에서 --dbd-* 변수를 덮어써 테마를 입힌다.
+ * SDK CSS 중 이 파일을 가장 먼저 불러온다(아래 초기화를 다른 패키지 규칙이 뒤에서 덮어야 한다).
  */
+
+/*
+ * 호스트 전역 스타일 차단(스타일 격리).
+ * 호스트의 요소 선택자(*, button, h2, table, div…)는 명시도가 (0,0,1) 이하라 아래 (0,1,0) 규칙의 all: revert에 진다.
+ * 그래서 대시보드 안 요소는 브라우저 기본값에서 시작하고, 그 위에 SDK의 dbd- 클래스 규칙(같은 명시도, 뒤에 선언)이 얹힌다.
+ * - svg 내부는 제외: presentation 속성(fill 등)까지 초기화돼 그림이 깨진다
+ * - 막지 못하는 것: 호스트가 클래스·ID를 섞어 더 높은 명시도로 대시보드 안을 겨냥한 규칙(.content button 등),
+ *   !important. Shadow DOM을 쓰지 않기로 한 결정(clone-analysis 8.3)의 한계다
+ * - 사용자 정의 속성(--dbd-*)은 all의 대상이 아니라 호스트 테마 토큰은 그대로 내려온다
+ */
+.dbd-root,
+.dbd-root :where(*:not(svg, svg *)) {
+  all: revert;
+}
+
 .dbd-root {
+  /* 상속되는 글자 속성은 호스트 body에서 내려오지 않게 기준값을 다시 잡는다(브라우저 기본값과 같은 16px/normal) */
+  font: 400 16px / normal var(--dbd-font);
+  font-synthesis: weight style;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-transform: none;
+  text-indent: 0;
+  text-align: start;
+  text-shadow: none;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+  font-variant: normal;
+  visibility: visible;
+  cursor: auto;
   --dbd-bg: #f6f7f9;
   --dbd-surface: #ffffff;
   --dbd-border: #e3e6eb;
@@ -27,7 +58,6 @@
   box-sizing: border-box;
   background: var(--dbd-bg);
   color: var(--dbd-text);
-  font-family: var(--dbd-font);
   padding: 12px;
 }
 

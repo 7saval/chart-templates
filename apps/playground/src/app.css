@@ -33,6 +33,15 @@ body {
   font-size: 16px;
 }
 
+.pg-hostile {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-size: 13px;
+  color: #6b7280;
+}
+
 .pg-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -240,4 +249,28 @@ body {
   min-height: 0;
   overflow: auto;
   background: #fff;
+}
+
+.pg-capture-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+.pg-capture-bar button,
+.pg-capture-bar select {
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid #d5d9e0;
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+}
+.pg-capture-bar button:not(:disabled) {
+  cursor: pointer;
+}
+.pg-capture-bar [role='status'] {
+  color: #6b7280;
 }
