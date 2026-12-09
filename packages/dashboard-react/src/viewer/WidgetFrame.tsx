@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
 import type { InteractionEvent, WidgetSpec } from '@dashboard/core'
-import { useHighlights, useWidgetData } from '../hooks'
+import { useHighlights, useSourceSelections, useWidgetData } from '../hooks'
 import { useDashboardContext } from '../provider'
 import { useDashboardStore } from '../store'
 import { WidgetErrorBoundary } from './WidgetErrorBoundary'
@@ -41,6 +41,7 @@ function WidgetContent({ widget }: { widget: WidgetSpec }) {
   const dispatch = useDashboardStore((s) => s.dispatch)
   const query = useWidgetData(widget.id)
   const highlights = useHighlights(widget.id)
+  const selections = useSourceSelections(widget.id)
   const emit = useCallback(
     (event: InteractionEvent, datum: Record<string, unknown>) => dispatch({ widgetId: widget.id, event, datum }),
     [dispatch, widget.id],
@@ -63,6 +64,7 @@ function WidgetContent({ widget }: { widget: WidgetSpec }) {
       isFetching={query.isFetching}
       error={query.error ?? undefined}
       highlights={highlights}
+      selections={selections}
       emit={emit}
     />
   )

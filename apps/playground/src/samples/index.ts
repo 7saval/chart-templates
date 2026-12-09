@@ -43,12 +43,12 @@ export const salesDashboard: DashboardSpec = {
           type: 'text',
           layout: { x: 6, y: 1, w: 6, h: 3 },
           options: {
-            text: '지역 막대를 클릭하면 상품별 매출과 아래 표가 그 지역으로 필터됩니다. 같은 막대를 다시 클릭하면 해제됩니다. 상품 막대를 클릭하면 아래 표에서 그 상품 행이 강조됩니다(highlight). 지역 필터를 바꾸면 클릭 선택은 해제됩니다.',
+            text: '지역 막대를 클릭하면 상품 도넛·추이 차트·아래 표가 그 지역으로 필터됩니다. 같은 막대를 다시 클릭하면 해제됩니다. 상품 도넛 조각을 클릭하면 아래 표에서 그 상품 행이 강조됩니다(highlight). 지역 필터를 바꾸면 클릭 선택은 해제됩니다.',
           },
         },
         {
           id: 'bars-region',
-          type: 'bars',
+          type: 'chart',
           title: '지역별 매출',
           chrome: 'titlebar',
           layout: { x: 0, y: 4, w: 6, h: 6 },
@@ -58,11 +58,11 @@ export const salesDashboard: DashboardSpec = {
             aggregation: 'sum',
             sort: [{ field: 'amount', order: 'desc' }],
           },
-          options: {},
+          options: { kind: 'bar', labels: { show: true, position: 'inside', format: { preset: 'koreanUnit' } }, valueFormat: { preset: 'koreanUnit' } },
         },
         {
           id: 'bars-product',
-          type: 'bars',
+          type: 'chart',
           title: '상품별 매출',
           chrome: 'titlebar',
           layout: { x: 6, y: 4, w: 6, h: 6 },
@@ -72,14 +72,28 @@ export const salesDashboard: DashboardSpec = {
             aggregation: 'sum',
             sort: [{ field: 'amount', order: 'desc' }],
           },
-          options: {},
+          options: { kind: 'pie', variant: 'doughnut', legend: { show: true, position: 'right' }, valueFormat: { preset: 'koreanUnit' } },
+        },
+        {
+          id: 'line-month',
+          type: 'chart',
+          title: '월별 상품 매출 추이',
+          chrome: 'titlebar',
+          layout: { x: 0, y: 10, w: 12, h: 7 },
+          binding: {
+            datasetId: 'sales',
+            slots: { category: ['month'], value: ['amount'], series: ['product'] },
+            aggregation: 'sum',
+            sort: [{ field: 'month', order: 'asc' }],
+          },
+          options: { kind: 'area', variant: 'stacked', valueFormat: { preset: 'koreanUnit' }, dataZoom: true },
         },
         {
           id: 'table-month',
           type: 'table',
           title: '월·상품별 매출',
           chrome: 'titlebar',
-          layout: { x: 0, y: 10, w: 12, h: 8 },
+          layout: { x: 0, y: 17, w: 12, h: 8 },
           binding: {
             datasetId: 'sales',
             slots: { columns: ['month', 'product', 'qty', 'amount'] },
@@ -101,7 +115,7 @@ export const salesDashboard: DashboardSpec = {
     {
       id: 'region-click',
       source: { widgetId: 'bars-region', event: 'itemClick' },
-      action: { type: 'filter', targetWidgetIds: ['bars-product', 'table-month'], field: 'region' },
+      action: { type: 'filter', targetWidgetIds: ['bars-product', 'line-month', 'table-month'], field: 'region' },
     },
     {
       id: 'product-click',

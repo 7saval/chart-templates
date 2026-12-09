@@ -1,0 +1,43 @@
+{
+  "name": "@dashboard/widgets",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "*.css",
+    "./src/echarts/register.ts"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles.css"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@dashboard/core": "workspace:*",
+    "echarts": "^6.1.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@dashboard/mocks": "workspace:*",
+    "@tanstack/react-query": "^5.108.7",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "jsdom": "^31.0.1",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2",
+    "@dashboard/react": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^19",
+    "react-dom": "^19",
+    "@tanstack/react-query": "^5",
+    "@dashboard/react": "workspace:*"
+  }
+}

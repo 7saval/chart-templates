@@ -91,6 +91,20 @@ export function getHighlights(spec: DashboardSpec, widgetId: string, state: Runt
 }
 
 /**
+ * 이 위젯이 소스인 인터랙션의 현재 선택 값. 소스 위젯이 "무엇이 선택됐는지" 표시하는 데 쓴다.
+ * field는 소스 데이터 기준(sourceField ?? field).
+ */
+export function getSourceSelections(spec: DashboardSpec, widgetId: string, state: RuntimeState): Highlight[] {
+  const out: Highlight[] = []
+  for (const it of spec.interactions) {
+    if (it.source.widgetId !== widgetId) continue
+    const values = state.selections[it.id]
+    if (values && values.length > 0) out.push({ field: it.action.sourceField ?? it.action.field, values })
+  }
+  return out
+}
+
+/**
  * 키 순서와 무관한 직렬화. TanStack Query 키 등 캐시 키로 쓴다.
  * undefined 속성은 생략한다(JSON과 동일).
  */

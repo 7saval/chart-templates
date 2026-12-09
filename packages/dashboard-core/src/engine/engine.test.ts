@@ -4,6 +4,7 @@ import {
   buildQueryRequest,
   createRuntimeState,
   getHighlights,
+  getSourceSelections,
   resetFilter,
   setFilterValue,
   stableStringify,
@@ -167,6 +168,15 @@ describe('getHighlights', () => {
     const state = applyWidgetEvent(s, createRuntimeState(), { widgetId: 'w1', event: 'itemClick', datum: { month: '3월' } })
     expect(getHighlights(s, 'w2', state)).toEqual([{ field: 'month', values: ['3월'] }])
     expect(buildQueryRequest(s, 'w2', state)!.filters).toEqual([])
+  })
+})
+
+describe('getSourceSelections', () => {
+  it('소스 위젯에 자기 선택 값을 돌려준다(sourceField 우선)', () => {
+    const s = withSpec((d) => (d.interactions[0].action.sourceField = 'label'))
+    const state = applyWidgetEvent(s, createRuntimeState(), { widgetId: 'w1', event: 'itemClick', datum: { label: 'A' } })
+    expect(getSourceSelections(s, 'w1', state)).toEqual([{ field: 'label', values: ['A'] }])
+    expect(getSourceSelections(s, 'w2', state)).toEqual([])
   })
 })
 

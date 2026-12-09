@@ -9,5 +9,5 @@ export {
   type WidgetRegistry,
 } from './registry'
 export { createDashboardStore, useDashboardStore, type DashboardState, type DashboardStore } from './store'
-export { dashboardQueryKey, QUERY_KEY_PREFIX, useFilter, useHighlights, useWidgetData } from './hooks'
+export { dashboardQueryKey, QUERY_KEY_PREFIX, useFilter, useHighlights, useSourceSelections, useWidgetData } from './hooks'
 // 스타일: import '@dashboard/react/styles.css'

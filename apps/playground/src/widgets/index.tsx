@@ -1,4 +1,5 @@
 import { createWidgetRegistry, defineWidget, useFilter, type WidgetProps } from '@dashboard/react'
+import { chartWidget } from '@dashboard/widgets'
 
 // P1 확인용 임시 위젯. 실제 차트·그리드 위젯은 P2의 dashboard-widgets / dashboard-grid에서 만든다.
 
@@ -120,6 +121,7 @@ function TextWidget({ widget }: WidgetProps<{ text: string }>) {
 }
 
 export const registry = createWidgetRegistry([
+  chartWidget,
   defineWidget({ type: 'kpi', component: KpiWidget, label: '숫자' }),
   defineWidget({ type: 'bars', component: BarsWidget, label: '막대' }),
   defineWidget({ type: 'table', component: TableWidget, label: '표' }),

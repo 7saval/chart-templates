@@ -9,6 +9,17 @@
   --dbd-text: #1f2329;
   --dbd-text-muted: #6b7280;
   --dbd-danger: #c62828;
+  --dbd-axis: #c9ced6;
+  --dbd-grid-line: #eef0f3;
+  /* 차트 시리즈 팔레트 */
+  --dbd-series-1: #2f6fed;
+  --dbd-series-2: #22a06b;
+  --dbd-series-3: #f5a623;
+  --dbd-series-4: #e5484d;
+  --dbd-series-5: #8e4ec6;
+  --dbd-series-6: #0fa5b5;
+  --dbd-series-7: #d6409f;
+  --dbd-series-8: #6b7280;
   --dbd-radius: 8px;
   --dbd-font: system-ui, -apple-system, 'Segoe UI', 'Noto Sans KR', sans-serif;
 

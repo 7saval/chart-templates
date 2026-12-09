@@ -12,6 +12,8 @@ export type WidgetProps<TOptions = Record<string, unknown>> = {
   isFetching: boolean
   error?: Error
   highlights: Highlight[]
+  /** 이 위젯에서 클릭해 선택한 값. 비어 있으면 선택 없음 */
+  selections: Highlight[]
   /** 인터랙션 소스 이벤트. datum은 클릭된 행 */
   emit: (event: InteractionEvent, datum: Record<string, unknown>) => void
 }
