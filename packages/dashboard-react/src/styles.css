@@ -1,0 +1,76 @@
+/*
+ * 대시보드 기본 스타일. 모든 클래스는 dbd- 접두사, 색·간격은 CSS 변수 토큰.
+ * 호스트는 .dbd-root(또는 상위)에서 --dbd-* 변수를 덮어써 테마를 입힌다.
+ */
+.dbd-root {
+  --dbd-bg: #f6f7f9;
+  --dbd-surface: #ffffff;
+  --dbd-border: #e3e6eb;
+  --dbd-text: #1f2329;
+  --dbd-text-muted: #6b7280;
+  --dbd-danger: #c62828;
+  --dbd-radius: 8px;
+  --dbd-font: system-ui, -apple-system, 'Segoe UI', 'Noto Sans KR', sans-serif;
+
+  box-sizing: border-box;
+  background: var(--dbd-bg);
+  color: var(--dbd-text);
+  font-family: var(--dbd-font);
+  padding: 12px;
+}
+
+.dbd-root *,
+.dbd-root *::before,
+.dbd-root *::after {
+  box-sizing: inherit;
+}
+
+.dbd-grid {
+  display: grid;
+}
+
+.dbd-widget {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--dbd-surface);
+  border: 1px solid var(--dbd-border);
+  border-radius: var(--dbd-radius);
+  overflow: hidden;
+}
+
+.dbd-widget__title {
+  flex: none;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--dbd-border);
+}
+
+.dbd-widget__body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 8px 12px;
+  overflow: auto;
+}
+
+.dbd-widget-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 12px;
+  color: var(--dbd-text-muted);
+  text-align: center;
+}
+
+.dbd-widget-message--error {
+  color: var(--dbd-danger);
+}
+
+.dbd-load-error {
+  color: var(--dbd-danger);
+  font-size: 14px;
+}
