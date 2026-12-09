@@ -162,6 +162,9 @@ importers:
       '@dashboard/core':
         specifier: workspace:*
         version: link:../../packages/dashboard-core
+      '@dashboard/grid':
+        specifier: workspace:*
+        version: link:../../packages/dashboard-grid
       '@dashboard/mocks':
         specifier: workspace:*
         version: link:../../packages/dashboard-mocks
@@ -206,6 +209,52 @@ importers:
         specifier: ^4.4.3
         version: 4.4.3
     devDependencies:
+      typescript:
+        specifier: ~6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@24.13.3)(jsdom@31.0.1)(msw@2.15.0(@types/node@24.13.3)(typescript@6.0.3))(vite@8.2.1(@types/node@24.13.3)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+
+  packages/dashboard-grid:
+    dependencies:
+      '@dashboard/core':
+        specifier: workspace:*
+        version: link:../dashboard-core
+      zod:
+        specifier: ^4.4.3
+        version: 4.4.3
+    devDependencies:
+      '@dashboard/mocks':
+        specifier: workspace:*
+        version: link:../dashboard-mocks
+      '@dashboard/react':
+        specifier: workspace:*
+        version: link:../dashboard-react
+      '@tanstack/react-query':
+        specifier: ^5.108.7
+        version: 5.108.7(@types/react@19.2.18)(react@19.2.8)
+      '@testing-library/dom':
+        specifier: ^10.4.2
+        version: 10.4.2
+      '@testing-library/react':
+        specifier: ^16.3.3
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@types/react':
+        specifier: ^19.2.18
+        version: 19.2.18
+      '@types/react-dom':
+        specifier: ^19.2.4
+        version: 19.2.4(@types/react@19.2.18)
+      jsdom:
+        specifier: ^31.0.1
+        version: 31.0.1
+      react:
+        specifier: ^19.2.8
+        version: 19.2.8
+      react-dom:
+        specifier: ^19.2.8
+        version: 19.2.8(react@19.2.8)
       typescript:
         specifier: ~6.0.3
         version: 6.0.3

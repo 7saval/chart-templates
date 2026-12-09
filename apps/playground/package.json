@@ -19,6 +19,7 @@
     "@dashboard/mocks": "workspace:*",
     "@dashboard/react": "workspace:*",
     "@dashboard/widgets": "workspace:*",
+    "@dashboard/grid": "workspace:*",
     "@tanstack/react-query": "^5.108.7",
     "msw": "^2.15.0",
     "react": "^19.2.8",

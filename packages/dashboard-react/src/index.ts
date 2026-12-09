@@ -11,3 +11,4 @@ export {
 export { createDashboardStore, useDashboardStore, type DashboardState, type DashboardStore } from './store'
 export { dashboardQueryKey, QUERY_KEY_PREFIX, useFilter, useHighlights, useSourceSelections, useWidgetData } from './hooks'
 // 스타일: import '@dashboard/react/styles.css'
+export { widgetStateView } from './viewer/WidgetStateView'

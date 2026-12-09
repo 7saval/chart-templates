@@ -8,7 +8,7 @@
 apps/
   dl-ops/            # 기존 DL OPS 화면 (예시 호스트 1, Storybook 포함)
   playground/        # 단독 개발·데모 앱 (MSW로 서버 없이 동작, :5174)
-packages/            # dashboard-core / react / mocks (P2: widgets / grid)
+packages/            # dashboard-core / react / mocks / widgets / grid
 server/              # (P3) Dashboard Server (Spring Boot, pnpm 워크스페이스 제외)
 tools/storydoc-ai/   # Storybook 문서 생성 CLI (npm, 별도 의존성)
 ```

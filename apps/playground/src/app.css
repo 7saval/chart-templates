@@ -100,98 +100,20 @@ body {
 
 
 
-.pg-bars {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 6px;
-}
 
-.pg-bar {
-  display: grid;
-  grid-template-columns: 72px 1fr 110px;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  padding: 4px 6px;
-  border: 0;
-  border-radius: 4px;
-  background: none;
-  font: inherit;
-  font-size: 12px;
-  text-align: left;
-  cursor: pointer;
-}
 
-.pg-bar:hover {
-  background: #f3f5f8;
-}
 
-.pg-bar[data-hl] {
-  background: var(--pg-accent-weak);
-  outline: 1px solid var(--pg-accent);
-}
 
-.pg-bar__track {
-  height: 12px;
-  background: #eef0f3;
-  border-radius: 3px;
-  overflow: hidden;
-}
 
-.pg-bar__fill {
-  display: block;
-  height: 100%;
-  background: var(--pg-accent);
-}
 
-.pg-bar__value {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
 
-.pg-table-wrap {
-  overflow: auto;
-}
 
-.pg-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 12px;
-}
 
-.pg-table th,
-.pg-table td {
-  padding: 6px 8px;
-  border-bottom: 1px solid #eef0f3;
-  text-align: left;
-  white-space: nowrap;
-}
 
-.pg-table th {
-  position: sticky;
-  top: 0;
-  background: #fafbfc;
-}
 
-.pg-table [data-num] {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
 
-.pg-table tbody tr {
-  cursor: pointer;
-}
 
-.pg-table tbody tr[data-hl] {
-  background: var(--pg-accent-weak);
-  font-weight: 600;
-}
 
-.pg-table tbody tr:hover {
-  background: #f6f8fb;
-}
 
 
 
