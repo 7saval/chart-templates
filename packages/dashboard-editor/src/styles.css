@@ -15,6 +15,7 @@
 .dbd-editor-input,
 .dbd-editor select,
 .dbd-editor textarea {
+  box-sizing: border-box;
   height: 30px;
   padding: 0 8px;
   border: 1px solid var(--dbd-border);
@@ -437,13 +438,13 @@
   height: 26px;
   color: var(--dbd-text-muted);
 }
-.dbd-editor-data .dbd-editor-error {
+.dbd-editor-tabpanel .dbd-editor-error {
   margin: 0 0 8px;
   padding: 6px 8px;
   border-radius: 6px;
   font-size: 12px;
 }
-.dbd-editor-data .dbd-editor-issues {
+.dbd-editor-tabpanel .dbd-editor-issues {
   margin-bottom: 12px;
   padding-left: 24px;
 }
@@ -487,4 +488,107 @@
 .dbd-editor-data .dbd-editor-row select {
   flex: 1 1 0;
   width: auto;
+}
+
+/* ── 스타일 탭(자동 폼) ─────────────────────── */
+.dbd-editor-form select {
+  width: 100%;
+}
+.dbd-editor-group {
+  margin: 0 0 6px;
+  border-bottom: 1px solid var(--dbd-border);
+}
+.dbd-editor-group > summary {
+  padding: 6px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dbd-editor-group[open] > summary {
+  margin-bottom: 6px;
+}
+.dbd-editor-field__head,
+.dbd-editor-field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 22px;
+}
+.dbd-editor-field__head > label {
+  font-size: 12px;
+  color: var(--dbd-text-muted);
+}
+.dbd-editor-field-row {
+  margin-bottom: 8px;
+}
+.dbd-editor-field-row .dbd-editor-check {
+  margin: 0;
+}
+.dbd-editor-fieldset {
+  margin: 0 0 10px;
+  padding: 6px 8px 0;
+  border: 1px solid var(--dbd-border);
+  border-radius: 6px;
+  min-width: 0;
+}
+.dbd-editor-fieldset > legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.dbd-editor-color {
+  width: 36px;
+  height: 26px;
+  padding: 0 2px;
+  border: 1px solid var(--dbd-border);
+  border-radius: 4px;
+  background: var(--dbd-surface);
+  cursor: pointer;
+}
+.dbd-editor-colors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.dbd-editor-colors__item {
+  display: inline-flex;
+  align-items: center;
+}
+.dbd-editor-colors .dbd-editor-btn {
+  height: 26px;
+  padding: 0 8px;
+}
+.dbd-editor-format {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dbd-editor-format__more {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+.dbd-editor-format__more label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+  color: var(--dbd-text-muted);
+}
+.dbd-editor .dbd-editor-json {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.dbd-editor-json[aria-invalid='true'] {
+  border-color: var(--dbd-danger);
+}
+.dbd-editor-field-error {
+  margin: 0;
+  color: var(--dbd-danger);
+  font-size: 12px;
 }

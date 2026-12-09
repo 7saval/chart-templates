@@ -4,14 +4,16 @@ import { useDashboardContext } from '@dashboard/react'
 import { useEditor, useEditorStore } from './store'
 import { TextField } from './TextField'
 import { DataPanel } from './DataPanel'
+import { StylePanel } from './StylePanel'
 
 const TABS = [
   { id: 'basic', label: '기본' },
   { id: 'data', label: '데이터' },
+  { id: 'style', label: '스타일' },
 ] as const
 type TabId = (typeof TABS)[number]['id']
 
-/** 오른쪽 속성 패널. 기본·데이터 탭(E6~E7에서 스타일·연동 탭이 붙는다) */
+/** 오른쪽 속성 패널. 기본·데이터·스타일 탭(E7에서 연동 탭이 붙는다) */
 export function Inspector() {
   const [tab, setTab] = useState<TabId>('basic')
   const { registry } = useDashboardContext()
@@ -47,7 +49,13 @@ export function Inspector() {
         ))}
       </div>
       <div className="dbd-editor-tabpanel" role="tabpanel" id="dbd-editor-tabpanel" aria-labelledby={`dbd-editor-tab-${tab}`}>
-        {tab === 'data' ? <DataPanel key={widget.id} widget={widget} /> : <BasicPanel widget={widget} />}
+        {tab === 'data' ? (
+          <DataPanel key={widget.id} widget={widget} />
+        ) : tab === 'style' ? (
+          <StylePanel key={widget.id} widget={widget} />
+        ) : (
+          <BasicPanel widget={widget} />
+        )}
       </div>
     </aside>
   )
