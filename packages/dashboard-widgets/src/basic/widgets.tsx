@@ -23,6 +23,7 @@ function TextWidget({ widget }: WidgetProps<TextOptions>) {
 function ImageWidget({ widget }: WidgetProps<ImageOptions>) {
   const { src, alt, fit = 'contain', href } = widget.options
   const [failed, setFailed] = useState<string | null>(null)
+  if (src === '') return <div className="dbd-widget-message">이미지 주소를 지정하세요</div>
   // 옵션 검증을 거치지 않고 렌더될 수 있으므로(커스텀 호스트) 한 번 더 막는다
   if (!isSafeImageUrl(src)) return <div className="dbd-widget-message dbd-widget-message--error">허용하지 않는 이미지 주소입니다</div>
   if (failed === src) return <div className="dbd-widget-message">이미지를 불러오지 못했습니다</div>

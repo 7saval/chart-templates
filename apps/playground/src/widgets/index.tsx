@@ -83,4 +83,6 @@ export const registry = createWidgetRegistry([
   ...builtinWidgets,
   defineWidget({ type: 'bars', component: BarsWidget, label: '막대' }),
   defineWidget({ type: 'table', component: TableWidget, label: '표' }),
+  // 'grid' 템플릿용 임시 등록. dashboard-grid가 나오면 교체한다
+  defineWidget({ type: 'grid', component: TableWidget, label: '그리드(임시)' }),
 ])

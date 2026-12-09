@@ -36,3 +36,4 @@ import { textWidget, imageWidget, emptyWidget } from './basic/widgets'
 
 /** 기본 위젯 세트. createWidgetRegistry(builtinWidgets)로 쓰거나 커스텀 위젯과 섞는다. */
 export const builtinWidgets = [chartWidget, kpiWidget, filterWidget, textWidget, imageWidget, emptyWidget]
+export { BUILTIN_TEMPLATES, TEMPLATE_GROUP_LABELS, getBuiltinTemplate } from './templates/catalog'

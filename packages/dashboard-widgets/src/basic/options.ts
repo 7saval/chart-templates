@@ -14,7 +14,8 @@ export const textOptionsSchema = z
 
 export const imageOptionsSchema = z
   .object({
-    src: z.string().refine(isSafeImageUrl, '허용하지 않는 이미지 주소입니다'),
+    /** 빈 문자열 = 아직 지정 안 함(템플릿 기본값) */
+    src: z.string().refine((u) => u === '' || isSafeImageUrl(u), '허용하지 않는 이미지 주소입니다'),
     alt: z.string(),
     /** contain: 비율 유지 전체 보기(기본), cover: 비율 유지 채우기(잘림), fill: 늘이기 */
     fit: z.enum(['contain', 'cover', 'fill']).optional(),
