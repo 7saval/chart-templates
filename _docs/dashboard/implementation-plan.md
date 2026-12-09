@@ -54,7 +54,7 @@
 - [ ] 필터 위젯과 위젯 클릭이 다른 위젯에 반영됨(InteractionSpec)
 - [ ] 호스트 CSS와 충돌하지 않음을 playground에서 확인
 - [ ] 위젯 30개, 10,000행 성능 목표를 실측해 결과 기록(P2 말)
-- [ ] Playwright E2E 통과
+- [x] Playwright E2E 통과 (`pnpm test:e2e` — 편집기 생성·점검·저장·불러오기·삭제·실행취소)
 
 ## 5. P3 — Dashboard Server MVP (`server/`)
 

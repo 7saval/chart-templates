@@ -20,6 +20,7 @@ pnpm install
 pnpm dev                  # apps/dl-ops 개발 서버
 pnpm playground           # apps/playground (대시보드 데모)
 pnpm test                 # 패키지 단위·계약 테스트
+pnpm test:e2e             # playground 편집기 E2E(Playwright, :5197 자동 기동)
 pnpm build                # 전체 빌드
 pnpm lint                 # 앱 lint + packages 경계 규칙
 pnpm storybook            # apps/dl-ops Storybook (:6006)
