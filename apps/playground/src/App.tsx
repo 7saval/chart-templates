@@ -10,7 +10,6 @@ import { templatesDashboard } from './samples/templates'
 import { perfDashboard } from './samples/perf'
 import { TemplateCatalog } from './TemplateCatalog'
 import { EditorTab } from './EditorTab'
-import { CapturedViewer } from './CapturedViewer'
 import { ToastProvider } from './toast'
 import hostileCss from './hostile.css?inline'
 
@@ -62,17 +61,17 @@ export function App() {
         </header>
 
         <main className="pg-main">
-          {tab === 'sales' && <CapturedViewer spec={salesDashboard} onEvent={setLastEvent} />}
-          {tab === 'server' && <CapturedViewer spec={serverDashboard} onEvent={setLastEvent} />}
-          {tab === 'gallery' && <CapturedViewer spec={galleryDashboard} onEvent={setLastEvent} />}
-          {tab === 'basics' && <CapturedViewer spec={basicsDashboard} onEvent={setLastEvent} />}
+          {tab === 'sales' && <DashboardViewer spec={salesDashboard} onEvent={setLastEvent} />}
+          {tab === 'server' && <DashboardViewer spec={serverDashboard} onEvent={setLastEvent} />}
+          {tab === 'gallery' && <DashboardViewer spec={galleryDashboard} onEvent={setLastEvent} />}
+          {tab === 'basics' && <DashboardViewer spec={basicsDashboard} onEvent={setLastEvent} />}
           {tab === 'templates' && (
             <>
               <TemplateCatalog />
               <DashboardViewer spec={templatesDashboard} onEvent={setLastEvent} />
             </>
           )}
-          {tab === 'perf' && <CapturedViewer spec={perfDashboard} onEvent={setLastEvent} />}
+          {tab === 'perf' && <DashboardViewer spec={perfDashboard} onEvent={setLastEvent} />}
           {tab === 'both' && (
             <div className="pg-both">
               <section>

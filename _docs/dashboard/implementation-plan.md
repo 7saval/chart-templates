@@ -45,8 +45,8 @@
 - `dashboard-widgets`: 차트 12종·템플릿 34종(`clone-analysis.md` A.8 기준), 텍스트, 이미지, 필터
 - `dashboard-grid`: 정렬·페이징·가상화·푸터 집계
 - `DashboardEditor`: 격자 배치, 템플릿+슬롯 매핑 UI, 옵션 자동 폼, 저장
-- 스타일 격리(`dbd-` 접두사, CSS 변수 토큰) — `style-and-capture.md`. 컴파일 CSS 배포는 패키지 빌드와 함께 6.1로 옮김
-- PNG 캡처 — 구현은 했으나 **필요성부터 전면 재검토 중**(2026-12-09, `clone-analysis.md` '여전히 열려 있는 항목'). 결론 전까지 P2 완료 판단에 넣지 않는다
+- 스타일 격리(`dbd-` 접두사, CSS 변수 토큰) — `style-isolation.md`. 컴파일 CSS 배포는 패키지 빌드와 함께 6.1로 옮김
+- ~~PNG 캡처~~ — 제거(2026-12-09). B**5에도 없는 형태였다. 출력(위젯·슬라이드 캡처 API → PDF·PPT, 위젯 데이터 다운로드)은 후속으로, B**5 데모 방식을 기준으로 착수할 때 검토한다(`clone-analysis.md` 7장 '출력 재검토 결과')
 - Playwright E2E: 편집기 핵심 흐름
 
 **완료 기준**

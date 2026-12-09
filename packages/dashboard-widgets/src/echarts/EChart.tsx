@@ -8,7 +8,7 @@ export type EChartProps = {
   /** 데이터 항목 클릭. ECharts 이벤트를 그대로 넘긴다 */
   onItemClick?: (e: ECElementEvent) => void
   renderer?: 'canvas' | 'svg'
-  /** 인스턴스가 필요할 때(PNG 캡처 등) */
+  /** ECharts 인스턴스가 필요할 때 */
   onReady?: (chart: EChartsType) => void
   className?: string
 }
