@@ -33,12 +33,17 @@ export type DashboardEditorProps = {
    * 생략하면 Provider의 adapters.storage.save를 쓴다.
    */
   onSave?: (spec: DashboardSpec) => void | Promise<void>
+  /**
+   * 저장에 성공한 뒤 호출. 화면 이동·알림은 호스트가 정한다(예: 성공 토스트 후 목록으로).
+   * onSave와 달리 저장 방법과 상관없이(adapters.storage로 저장해도) 불린다.
+   */
+  onSaved?: (spec: DashboardSpec) => void
   onChange?: (spec: DashboardSpec) => void
   className?: string
   ref?: Ref<DashboardEditorHandle>
 }
 
-export function DashboardEditor({ initialSpec, templates, onSave, onChange, className, ref }: DashboardEditorProps) {
+export function DashboardEditor({ initialSpec, templates, onSave, onSaved, onChange, className, ref }: DashboardEditorProps) {
   const [store] = useState<EditorStore>(() => createEditorStore(initialSpec))
   useEffect(() => {
     if (!onChange) return
@@ -75,6 +80,7 @@ export function DashboardEditor({ initialSpec, templates, onSave, onChange, clas
     try {
       await write(spec)
       store.getState().markSaved(spec)
+      onSaved?.(spec)
       // 저장된 대시보드 목록(SavedDashboards)을 새로 읽게 한다
       void queryClient.invalidateQueries({ queryKey: [QUERY_KEY_PREFIX, 'dashboards'] })
       return true

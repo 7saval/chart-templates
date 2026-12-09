@@ -9,6 +9,8 @@ export type SavedDashboardsProps = {
   onOpen: (spec: DashboardSpec) => void
   /** 삭제한 뒤 호출(호스트가 열어 둔 화면·주소를 정리할 때) */
   onRemoved?: (id: string) => void
+  /** 강조할 항목(예: 방금 저장한 대시보드) */
+  highlightId?: string
 }
 
 /**
@@ -16,7 +18,7 @@ export type SavedDashboardsProps = {
  * storage가 없거나 list를 지원하지 않으면 아무것도 그리지 않는다. remove가 없으면 삭제 버튼을 숨긴다.
  * 삭제는 되돌릴 수 없어 한 번 더 확인을 받는다.
  */
-export function SavedDashboards({ onOpen, onRemoved }: SavedDashboardsProps) {
+export function SavedDashboards({ onOpen, onRemoved, highlightId }: SavedDashboardsProps) {
   const { adapters } = useDashboardContext()
   const storage = adapters.storage
   const list = useQuery({
@@ -71,7 +73,7 @@ export function SavedDashboards({ onOpen, onRemoved }: SavedDashboardsProps) {
       {list.isSuccess && list.data.length > 0 && (
         <ul className="dbd-editor-saved__list">
           {list.data.map((d) => (
-            <li key={d.id} className="dbd-editor-saved__entry">
+            <li key={d.id} className="dbd-editor-saved__entry" data-highlight={d.id === highlightId || undefined}>
               {confirming === d.id ? (
                 <div className="dbd-editor-saved__confirm" role="group" aria-label={`${d.title || d.id} 삭제 확인`}>
                   <span>

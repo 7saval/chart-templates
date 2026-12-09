@@ -23,9 +23,10 @@ describe('저장', () => {
   it('점검 오류가 있으면 막고, 문제를 누르면 위젯·탭으로 이동, 고치면 storage에 저장', async () => {
     const storage = createMemoryStorageAdapter()
     const save = vi.spyOn(storage, 'save')
+    const onSaved = vi.fn()
     render(
       <DashboardProvider adapters={{ dataset, storage }} widgets={registry}>
-        <DashboardEditor initialSpec={draft()} templates={[]} />
+        <DashboardEditor initialSpec={draft()} templates={[]} onSaved={onSaved} />
       </DashboardProvider>,
     )
     fireEvent.change(screen.getByLabelText('대시보드 제목'), { target: { value: '영업' } })
@@ -36,6 +37,7 @@ describe('저장', () => {
     fireEvent.click(screen.getByRole('button', { name: '저장' }))
     expect(await screen.findByRole('alert')).toHaveProperty('textContent', '저장할 수 없습니다: 문제 1개를 먼저 고치세요')
     expect(save).not.toHaveBeenCalled()
+    expect(onSaved).not.toHaveBeenCalled()
 
     const panel = screen.getByRole('region', { name: '문제 목록' })
     fireEvent.click(within(panel).getByRole('button', { name: '지역별: 데이터를 연결하세요' }))
@@ -49,6 +51,8 @@ describe('저장', () => {
     fireEvent.click(screen.getByRole('button', { name: '저장' }))
     await waitFor(() => expect(screen.getByRole('status').textContent).toBe('저장됨'))
     expect(save).toHaveBeenCalledTimes(1)
+    expect(onSaved).toHaveBeenCalledTimes(1)
+    expect(onSaved.mock.calls[0][0]).toMatchObject({ id: 'd1', title: '영업' })
     expect(await storage.load('d1')).toMatchObject({ title: '영업', slides: [{ widgets: [{ binding: { datasetId: 'sales' } }] }] })
   })
 })

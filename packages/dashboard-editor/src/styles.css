@@ -787,3 +787,8 @@
 .dbd-editor-saved__confirm .dbd-editor-actions {
   margin: 0;
 }
+
+.dbd-editor-saved__entry[data-highlight] .dbd-editor-saved__item {
+  border-color: var(--dbd-editor-accent, var(--dbd-series-1));
+  box-shadow: 0 0 0 1px var(--dbd-editor-accent, var(--dbd-series-1));
+}
