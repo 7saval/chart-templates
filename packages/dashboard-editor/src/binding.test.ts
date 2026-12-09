@@ -50,6 +50,18 @@ describe('binding', () => {
     expect(switchDataset(prev, sales, slots)).toBe(prev)
   })
 
+  it('처음 연결이면 템플릿 기본값(집계·제한), 선택 슬롯만 있으면 첫 슬롯 하나를 채움', () => {
+    const optional: SlotDef[] = [{ name: 'category', label: '선택지 컬럼', role: 'dimension', accept: ['string'], min: 0, max: 1 }]
+    expect(switchDataset(undefined, sales, optional, { aggregation: 'count', limit: 50 })).toEqual({
+      datasetId: 'sales',
+      slots: { category: ['region'] },
+      aggregation: 'count',
+      limit: 50,
+    })
+    // 이미 연결된 바인딩을 바꿀 때는 기본값이 아니라 이전 값
+    expect(switchDataset({ datasetId: 'servers', slots: {} }, sales, optional, { aggregation: 'count' })).not.toHaveProperty('aggregation')
+  })
+
   it('슬롯에 넣기·빼기·순서', () => {
     let b: DataBinding = { datasetId: 'sales', slots: {} }
     b = addToSlot(b, slots[1], 'amount')
@@ -83,7 +95,11 @@ describe('binding', () => {
       '값: 데이터셋에 없는 컬럼 gone',
       '정렬: 데이터셋에 없는 컬럼 zzz',
     ])
-    expect(checkBinding(slots, { datasetId: 'sales', slots: {} }, undefined)).toEqual(['카테고리: 최소 1개 필요', '값: 최소 1개 필요'])
+    expect(checkBinding(slots, { datasetId: 'sales', slots: {} }, undefined)).toEqual([
+      '카테고리: 최소 1개 필요',
+      '값: 최소 1개 필요',
+      '슬롯에 컬럼을 하나 이상 넣으세요',
+    ])
   })
 
   it('정렬 가능한 컬럼 = 슬롯에 넣은 컬럼, 없으면 전체', () => {

@@ -119,7 +119,7 @@ function EditorBody({ templates }: { templates: readonly WidgetTemplate[] }) {
     <div className="dbd-editor-body">
       <Sidebar templates={templates} />
       <Canvas />
-      <Inspector />
+      <Inspector templates={templates} />
     </div>
   )
 }

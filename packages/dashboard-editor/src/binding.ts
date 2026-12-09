@@ -30,11 +30,16 @@ export function fitsSlot(slot: SlotDef, col: ColumnMeta): boolean {
   return (slot.role === 'any' || slot.role === col.role) && slot.accept.includes(col.dataType)
 }
 
+/** 처음 연결할 때 쓸 템플릿 기본값(템플릿이 데이터 없이 추가돼 바인딩에 못 담은 값) */
+export type BindingDefaults = { aggregation?: Aggregation; limit?: number }
+
 /**
  * 데이터셋을 고른다(바꾼다). 새 데이터셋에도 있고 조건에 맞는 컬럼은 남기고,
- * 비어 있는 필수 슬롯은 자동 매핑으로 채운다. 집계·제한은 유지, 없는 컬럼 정렬은 버린다.
+ * 비어 있는 필수 슬롯은 자동 매핑으로 채운다. 그래도 아무 슬롯도 안 채워졌으면(선택 슬롯만 있는 위젯)
+ * 첫 슬롯에 맞는 컬럼 하나를 넣는다(쿼리는 컬럼이 하나 이상 필요).
+ * 집계·제한은 유지(처음이면 템플릿 기본값), 없는 컬럼 정렬은 버린다.
  */
-export function switchDataset(prev: DataBinding | undefined, ds: DatasetMeta, slots: SlotDef[]): DataBinding {
+export function switchDataset(prev: DataBinding | undefined, ds: DatasetMeta, slots: SlotDef[], defaults: BindingDefaults = {}): DataBinding {
   if (prev?.datasetId === ds.id) return prev
   const byName = new Map(ds.columns.map((c) => [c.name, c]))
   const mapping: Record<string, string[]> = {}
@@ -48,13 +53,24 @@ export function switchDataset(prev: DataBinding | undefined, ds: DatasetMeta, sl
   for (const [name, cols] of Object.entries(suggestSlotMapping(slots, ds.columns))) {
     if (!mapping[name]) mapping[name] = cols
   }
+  if (Object.keys(mapping).length === 0) {
+    for (const s of slots) {
+      const c = ds.columns.find((x) => fitsSlot(s, x))
+      if (c) {
+        mapping[s.name] = [c.name]
+        break
+      }
+    }
+  }
   const sort = prev?.sort?.filter((s) => byName.has(s.field))
+  const aggregation = prev ? prev.aggregation : defaults.aggregation
+  const limit = prev ? prev.limit : defaults.limit
   return {
     datasetId: ds.id,
     slots: mapping,
-    ...(prev?.aggregation && { aggregation: prev.aggregation }),
+    ...(aggregation && { aggregation }),
     ...(sort && sort.length > 0 && { sort }),
-    ...(prev?.limit !== undefined && { limit: prev.limit }),
+    ...(limit !== undefined && { limit }),
   }
 }
 
@@ -98,6 +114,7 @@ export function moveInSlot(b: DataBinding, slotName: string, from: number, to: n
  */
 export function checkBinding(slots: SlotDef[], b: DataBinding, ds: DatasetMeta | undefined): string[] {
   const errors = validateSlotMapping(slots, b.slots)
+  if (slots.length > 0 && Object.values(b.slots).every((c) => c.length === 0)) errors.push('슬롯에 컬럼을 하나 이상 넣으세요')
   if (!ds) return errors
   const byName = new Map(ds.columns.map((c) => [c.name, c]))
   for (const s of slots) {

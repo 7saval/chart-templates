@@ -1,5 +1,6 @@
 import { updateWidget, type WidgetSpec } from '@dashboard/core'
 import { useDashboardContext } from '@dashboard/react'
+import { syncFilterOperators } from './links'
 import { issueMessages, type Values } from './formModel'
 import { OptionsForm } from './OptionsForm'
 import { useEditor, useEditorStore } from './store'
@@ -38,7 +39,8 @@ export function StylePanel({ widget }: { widget: WidgetSpec }) {
             const errors = validate(next)
             if (errors.length > 0) return errors[0]
           }
-          store.getState().apply((s) => updateWidget(s, widget.id, { options: next }))
+          // 필터 위젯 입력 방식이 바뀌면 필터 연산자도 맞춘다
+          store.getState().apply((s) => syncFilterOperators(updateWidget(s, widget.id, { options: next })))
           return null
         }}
       />

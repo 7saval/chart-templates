@@ -32,6 +32,8 @@ export type WidgetDefinition<TOptions = Record<string, unknown>> = {
    * 없으면 데이터 바인딩이 없는 위젯으로 본다.
    */
   slotsFor?: (options: TOptions) => SlotDef[]
+  /** 이 위젯이 emit하는 인터랙션 이벤트(편집기 연동 탭). 없으면 연동 소스가 될 수 없다 */
+  events?: InteractionEvent[]
 }
 
 export type WidgetRegistry = {

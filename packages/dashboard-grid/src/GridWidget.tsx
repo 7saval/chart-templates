@@ -205,4 +205,5 @@ export const gridWidget = defineWidget<GridOptions>({
   optionsSchema: gridOptionsSchema,
   optionsForm: toFormSchema(gridOptionsSchema),
   slotsFor: () => GRID_SLOTS,
+  events: ['rowClick'],
 })

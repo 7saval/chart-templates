@@ -1,21 +1,24 @@
 import { useState } from 'react'
-import { duplicateWidget, removeWidgets, updateWidget, type WidgetSpec } from '@dashboard/core'
+import { duplicateWidget, removeWidgets, updateWidget, type WidgetSpec, type WidgetTemplate } from '@dashboard/core'
 import { useDashboardContext } from '@dashboard/react'
 import { useEditor, useEditorStore } from './store'
 import { TextField } from './TextField'
 import { DataPanel } from './DataPanel'
 import { StylePanel } from './StylePanel'
+import { FilterPanel } from './FilterPanel'
+import { LinkPanel } from './LinkPanel'
 
-const TABS = [
-  { id: 'basic', label: '기본' },
-  { id: 'data', label: '데이터' },
-  { id: 'style', label: '스타일' },
-] as const
-type TabId = (typeof TABS)[number]['id']
+const TAB_LABELS = { basic: '기본', data: '데이터', style: '스타일', filter: '필터', link: '연동' } as const
+type TabId = keyof typeof TAB_LABELS
 
-/** 오른쪽 속성 패널. 기본·데이터·스타일 탭(E7에서 연동 탭이 붙는다) */
-export function Inspector() {
-  const [tab, setTab] = useState<TabId>('basic')
+/** 위젯별 탭: 필터 위젯은 '필터', 그 외는 '연동' */
+function tabsFor(widget: WidgetSpec): TabId[] {
+  return ['basic', 'data', 'style', widget.type === 'filter' ? 'filter' : 'link']
+}
+
+/** 오른쪽 속성 패널. 기본·데이터·스타일 + 필터(필터 위젯)/연동 탭 */
+export function Inspector({ templates = [] }: { templates?: readonly WidgetTemplate[] }) {
+  const [picked, setTab] = useState<TabId>('basic')
   const { registry } = useDashboardContext()
   const widget = useEditor((s) => s.spec.slides[0].widgets.find((w) => w.id === s.selectedId))
 
@@ -28,31 +31,37 @@ export function Inspector() {
     )
   }
   const def = registry.get(widget.type)
+  const tabs = tabsFor(widget)
+  const tab = tabs.includes(picked) ? picked : 'basic'
   return (
     <aside className="dbd-editor-inspector" aria-label="속성">
       <h2 className="dbd-editor-heading">
         {def?.label ?? widget.type} <span className="dbd-editor-muted">{widget.id}</span>
       </h2>
       <div className="dbd-editor-tabs" role="tablist" aria-label="속성 탭">
-        {TABS.map((t) => (
+        {tabs.map((t) => (
           <button
-            key={t.id}
+            key={t}
             type="button"
             role="tab"
-            id={`dbd-editor-tab-${t.id}`}
-            aria-selected={tab === t.id}
+            id={`dbd-editor-tab-${t}`}
+            aria-selected={tab === t}
             aria-controls="dbd-editor-tabpanel"
-            onClick={() => setTab(t.id)}
+            onClick={() => setTab(t)}
           >
-            {t.label}
+            {TAB_LABELS[t]}
           </button>
         ))}
       </div>
       <div className="dbd-editor-tabpanel" role="tabpanel" id="dbd-editor-tabpanel" aria-labelledby={`dbd-editor-tab-${tab}`}>
         {tab === 'data' ? (
-          <DataPanel key={widget.id} widget={widget} />
+          <DataPanel key={widget.id} widget={widget} defaults={templates.find((t) => t.id === widget.templateId)?.defaults} />
         ) : tab === 'style' ? (
           <StylePanel key={widget.id} widget={widget} />
+        ) : tab === 'filter' ? (
+          <FilterPanel widget={widget} />
+        ) : tab === 'link' ? (
+          <LinkPanel widget={widget} />
         ) : (
           <BasicPanel widget={widget} />
         )}

@@ -52,4 +52,5 @@ export const chartWidget = defineWidget<ChartOptions>({
   optionsSchema: chartOptionsSchema,
   optionsForm: toFormSchema(chartOptionsSchema),
   slotsFor: (o) => CHART_SLOTS[o.kind] ?? [],
+  events: ['itemClick'],
 })

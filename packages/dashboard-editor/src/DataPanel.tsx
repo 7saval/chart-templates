@@ -20,6 +20,7 @@ import {
   removeFromSlot,
   sortableColumns,
   switchDataset,
+  type BindingDefaults,
 } from './binding'
 import { useEditorStore } from './store'
 import { TextField } from './TextField'
@@ -41,7 +42,7 @@ export function useDatasets() {
 }
 
 /** 데이터 탭: 데이터셋 선택 → 슬롯 매핑(끌어 놓기·메뉴) → 집계·정렬·제한 */
-export function DataPanel({ widget }: { widget: WidgetSpec }) {
+export function DataPanel({ widget, defaults }: { widget: WidgetSpec; defaults?: BindingDefaults }) {
   const store = useEditorStore()
   const { registry } = useDashboardContext()
   const datasets = useDatasets()
@@ -77,7 +78,7 @@ export function DataPanel({ widget }: { widget: WidgetSpec }) {
           disabled={datasets.isPending}
           onChange={(e) => {
             const next = list.find((d) => d.id === e.target.value)
-            setBinding(next ? switchDataset(b, next, slots) : undefined)
+            setBinding(next ? switchDataset(b, next, slots, defaults) : undefined)
           }}
         >
           <option value="">(연결 안 함)</option>

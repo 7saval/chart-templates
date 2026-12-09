@@ -592,3 +592,68 @@
   color: var(--dbd-danger);
   font-size: 12px;
 }
+
+/* ── 필터·연동 탭 ─────────────────────── */
+.dbd-editor-links select {
+  width: 100%;
+}
+.dbd-editor-subheading {
+  margin: 4px 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.dbd-editor-targets {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dbd-editor-target {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  border: 1px solid var(--dbd-border);
+  border-radius: 6px;
+}
+.dbd-editor-target[data-on] {
+  border-color: var(--dbd-editor-accent);
+}
+.dbd-editor-targets .dbd-editor-check {
+  margin: 0;
+  flex-wrap: wrap;
+}
+.dbd-editor-targets .dbd-editor-muted {
+  margin-left: auto;
+}
+.dbd-editor-links .dbd-editor-row .dbd-editor-check {
+  flex: none;
+  font-size: 12px;
+}
+.dbd-editor-links .dbd-editor-row select {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+}
+.dbd-editor-interaction {
+  padding-bottom: 8px;
+}
+.dbd-editor-interaction > .dbd-editor-row {
+  margin-bottom: 8px;
+}
+.dbd-editor-incoming {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12px;
+}
+.dbd-editor-link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--dbd-editor-accent);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
