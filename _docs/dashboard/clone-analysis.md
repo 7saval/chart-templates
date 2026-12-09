@@ -172,7 +172,7 @@ type DatasetMeta = { id: string; name: string; type: 'rest' | 'sql' | 'push'; pa
 | 위젯 범위 | ECharts 기본 시리즈 차트 12종(A.8), 템플릿 34종, 기본 그리드(정렬·페이징·가상화·푸터 집계), 텍스트·이미지·필터. 위젯 레지스트리(`registerWidget`)는 처음부터 개방 |
 | 데이터셋 | 테이블·SQL·CSV 업로드 3방식 |
 | 서버 | PostgreSQL·MySQL 지원, 메타 저장소 PostgreSQL, 다중 테넌트 제외 |
-| 인증 | `frontend-mono` 쿠키 세션 계약을 서버가 구현(코드 복사 없이 계약만 따라 작성, SDK에는 넣지 않음). 권한은 `owner_id` 소유자만 수정 |
+| 인증 | `frontend-mono` 쿠키 세션 계약을 서버가 구현(`frontend-mono` 코드는 가져와 써도 됨, SDK에는 넣지 않음). 권한은 `owner_id` 소유자만 수정 |
 | 배포 형태 | React 패키지(뷰어·편집기 엔트리 분리)만. `mount()`·Web Component·UMD 제외 |
 | 의존성 | `react`·`react-dom`·`@tanstack/react-query` peer, `zustand`·`echarts` 내부 |
 | 스타일 | 접두사(`dbd-`) 클래스 + CSS 변수 토큰, 컴파일된 CSS 배포, Shadow DOM 미사용 |
@@ -340,7 +340,7 @@ POST   /api/ai/generate                 {task, prompt, context, schema}
 - **Spring Boot(Java/JDBC) 권장**: JDBC로 국내 공공·SI 환경 DB(Oracle·Tibero·MSSQL·MySQL/MariaDB·PostgreSQL·Altibase·Cubrid 등)까지 확장 가능. MVP 지원은 PostgreSQL·MySQL. (대안: Node — 국산 DB 드라이버 지원이 약함)
 - 메타 저장소: **PostgreSQL 확정**(Flyway로 스키마 관리, H2 미사용) — 고객 DB와 분리.
 - 배포: 독립 Docker 이미지 + docker-compose(서버 + 메타 PostgreSQL). 위치는 이 레포의 `server/`.
-- 인증: **`frontend-mono` 쿠키 세션 계약**(`/auth/login`·`/auth/refresh`·`/auth/logout`·`/me`, ApiEnvelope, 401 시 refresh)을 서버가 구현한다. 인증 코드는 복사하지 않고 계약만 따라 새로 작성(앱 레벨 레퍼런스에만 두고 SDK 패키지에는 넣지 않음). 외부 IdP·SSO 위임은 후속.
+- 인증: **`frontend-mono` 쿠키 세션 계약**(`/auth/login`·`/auth/refresh`·`/auth/logout`·`/me`, ApiEnvelope, 401 시 refresh)을 서버가 구현한다. 인증 코드는 `frontend-mono` 것을 가져와 써도 된다(앱 레벨 레퍼런스에만 두고 SDK 패키지에는 넣지 않음). 외부 IdP·SSO 위임은 후속.
 
 ### 9.7 MVP 범위 (확정 — 7장)
 | 포함 (MVP) | 이후 단계 |
