@@ -1,10 +1,12 @@
 import { useMemo } from 'react'
 import type { ECElementEvent } from 'echarts'
+import { toFormSchema } from '@dashboard/core'
 import { defineWidget, type WidgetProps } from '@dashboard/react'
 import { EChart } from '../echarts/EChart'
 import { widgetStateView } from '../common/WidgetState'
 import { buildChartOption } from './build'
 import { chartOptionsSchema, type ChartOptions } from './options'
+import { CHART_SLOTS } from './slots'
 import type { Item } from './prepare'
 
 function ChartWidget({ widget, data, status, error, isFetching, highlights, selections, emit }: WidgetProps<ChartOptions>) {
@@ -48,4 +50,6 @@ export const chartWidget = defineWidget<ChartOptions>({
   label: '차트',
   component: ChartWidget,
   optionsSchema: chartOptionsSchema,
+  optionsForm: toFormSchema(chartOptionsSchema),
+  slotsFor: (o) => CHART_SLOTS[o.kind] ?? [],
 })

@@ -1,5 +1,19 @@
 import { z } from 'zod'
 
+/** 편집기 폼 라벨 */
+export const FORMAT_PRESET_LABELS: Record<string, string> = {
+  auto: '자동',
+  integer: '정수',
+  decimal: '소수',
+  currency: '통화(원)',
+  koreanUnit: '한국 단위(만·억)',
+  si: 'SI 단위(K·M·G)',
+  percent: '퍼센트(값 그대로)',
+  ratio: '비율(×100%)',
+  date: '날짜',
+  datetime: '날짜·시각',
+}
+
 /**
  * 숫자·날짜 포맷 프리셋. 차트 축·라벨·툴팁, KPI, 그리드가 함께 쓴다.
  * - koreanUnit: 1.6억, 123.5만 (국내 대시보드 기본)
@@ -19,6 +33,7 @@ export const formatPresetSchema = z.enum([
   'date',
   'datetime',
 ])
+  .meta({ enumLabels: FORMAT_PRESET_LABELS })
 
 export const formatSpecSchema = z
   .object({
@@ -29,6 +44,8 @@ export const formatSpecSchema = z
     suffix: z.string().optional(),
   })
   .strict()
+  // 편집기는 포맷 전용 입력으로 그린다(FormMeta.widget)
+  .meta({ widget: 'format' })
 
 export type FormatPreset = z.infer<typeof formatPresetSchema>
 export type FormatSpec = z.infer<typeof formatSpecSchema>

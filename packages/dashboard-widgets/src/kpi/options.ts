@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { SlotDef } from '@dashboard/core'
+import { formMeta, type SlotDef } from '@dashboard/core'
 import { formatSpecSchema } from '../format'
 
 /**
@@ -19,20 +19,20 @@ export const KPI_SLOTS: SlotDef[] = [
 export const kpiOptionsSchema = z
   .object({
     /** 생략하면 100만 이상은 '16.2억'처럼 한국 단위로 줄인다 */
-    valueFormat: formatSpecSchema.optional(),
+    valueFormat: formatSpecSchema.optional().meta(formMeta({ title: '값 포맷', group: '값', description: '비우면 100만 이상은 한국 단위로 줄인다' })),
     /** 값 옆에 작게 붙는 단위 텍스트 */
-    unit: z.string().optional(),
+    unit: z.string().optional().meta(formMeta({ title: '단위', group: '값' })),
     /** 값 아래 설명 */
-    caption: z.string().optional(),
+    caption: z.string().optional().meta(formMeta({ title: '설명', group: '값' })),
     /** 고정 목표값(target 슬롯이 없을 때) */
-    target: z.number().optional(),
+    target: z.number().optional().meta(formMeta({ title: '목표값(고정)', group: '목표·비교', description: '목표 슬롯이 없을 때 쓴다' })),
     /** 비교 문구. 기본 '이전 대비' */
-    compareLabel: z.string().optional(),
+    compareLabel: z.string().optional().meta(formMeta({ title: '비교 문구', group: '목표·비교', description: "기본 '이전 대비'" })),
     /** false면 감소가 좋은 지표(오류율·비용 등). 기본 true */
-    higherIsBetter: z.boolean().optional(),
+    higherIsBetter: z.boolean().optional().meta(formMeta({ title: '높을수록 좋음', group: '목표·비교', description: '끄면 감소를 좋음(초록)으로 표시' })),
     /** category가 있을 때 추이 표시. 기본 true */
-    trend: z.boolean().optional(),
-    align: z.enum(['left', 'center']).optional(),
+    trend: z.boolean().optional().meta(formMeta({ title: '추이 표시', group: '모양' })),
+    align: z.enum(['left', 'center']).optional().meta(formMeta({ title: '정렬', group: '모양', enumLabels: { left: '왼쪽', center: '가운데' } })),
   })
   .strict()
 

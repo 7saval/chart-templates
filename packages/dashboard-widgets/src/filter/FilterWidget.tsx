@@ -1,7 +1,8 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { toFormSchema } from '@dashboard/core'
 import { defineWidget, useFilter, type WidgetProps } from '@dashboard/react'
 import { rangeValues, resolveChoices, summarize, toggleValue, toInputDate, type Choice } from './choices'
-import { FILTER_CONTROL_OPERATORS, filterOptionsSchema, type FilterOptions } from './options'
+import { FILTER_CONTROL_OPERATORS, FILTER_SLOTS, filterOptionsSchema, type FilterOptions } from './options'
 
 type ControlProps = {
   o: FilterOptions
@@ -206,4 +207,7 @@ export const filterWidget = defineWidget<FilterOptions>({
   label: '필터',
   component: FilterWidget,
   optionsSchema: filterOptionsSchema,
+  optionsForm: toFormSchema(filterOptionsSchema),
+  // 선택지를 데이터셋에서 읽는 콤보만 슬롯이 있다
+  slotsFor: (o) => (o.control === 'combo' || o.control === 'multiCombo' ? FILTER_SLOTS : []),
 })

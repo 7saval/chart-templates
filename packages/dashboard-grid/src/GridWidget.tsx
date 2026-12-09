@@ -1,6 +1,6 @@
 import { useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { defineWidget, widgetStateView, type WidgetProps } from '@dashboard/react'
-import { formatValue, type QueryResult } from '@dashboard/core'
+import { formatValue, GRID_SLOTS, toFormSchema, type QueryResult } from '@dashboard/core'
 import { footerValue, matchesAny, nextSort, pageCount, resolveColumns, sortRows, visibleRange, type Row, type SortState } from './model'
 import { gridOptionsSchema, type GridOptions } from './options'
 
@@ -203,4 +203,6 @@ export const gridWidget = defineWidget<GridOptions>({
   label: '표',
   component: GridWidget,
   optionsSchema: gridOptionsSchema,
+  optionsForm: toFormSchema(gridOptionsSchema),
+  slotsFor: () => GRID_SLOTS,
 })

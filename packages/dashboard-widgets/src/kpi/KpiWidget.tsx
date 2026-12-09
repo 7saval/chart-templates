@@ -1,9 +1,10 @@
 import { useMemo } from 'react'
+import { toFormSchema } from '@dashboard/core'
 import { defineWidget, type WidgetProps } from '@dashboard/react'
 import { widgetStateView } from '../common/WidgetState'
 import { formatValue, type FormatSpec } from '../format'
 import { computeKpi } from './compute'
-import { kpiOptionsSchema, type KpiOptions } from './options'
+import { KPI_SLOTS, kpiOptionsSchema, type KpiOptions } from './options'
 
 const pct = (r: number) => formatValue(r, { preset: 'ratio', decimals: 1 })
 
@@ -87,4 +88,6 @@ export const kpiWidget = defineWidget<KpiOptions>({
   label: '스코어카드',
   component: KpiWidget,
   optionsSchema: kpiOptionsSchema,
+  optionsForm: toFormSchema(kpiOptionsSchema),
+  slotsFor: () => KPI_SLOTS,
 })

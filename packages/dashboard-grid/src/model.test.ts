@@ -63,3 +63,13 @@ describe('합계·페이지·가상 범위', () => {
     expect(visibleRange(339_660, 340, 34, 10_000, 5)).toEqual({ start: 9985, end: 10_000 })
   })
 })
+
+import { checkFormSchema, GRID_SLOTS } from '@dashboard/core'
+import { gridWidget } from './index'
+
+describe('편집기 메타', () => {
+  it('optionsForm 규칙, slotsFor = GRID_SLOTS', () => {
+    expect(checkFormSchema(gridWidget.optionsForm!)).toEqual([])
+    expect(gridWidget.slotsFor!({})).toBe(GRID_SLOTS)
+  })
+})

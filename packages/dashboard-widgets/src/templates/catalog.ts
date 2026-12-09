@@ -1,4 +1,4 @@
-import type { Aggregation, SlotDef, WidgetTemplate } from '@dashboard/core'
+import { GRID_SLOTS, type Aggregation, type WidgetTemplate } from '@dashboard/core'
 import { CHART_SLOTS } from '../chart/slots'
 import type { ChartKind } from '../chart/options'
 import { KPI_SLOTS } from '../kpi/options'
@@ -59,10 +59,6 @@ const CHART_TEMPLATES: WidgetTemplate[] = [
   chart('gauge.half', '반원 게이지', 'gauge', T.gaugeThumb('half'), { variant: 'half' }, 'avg'),
   chart('treemap', '트리맵', 'treemap', T.treemapThumb()),
   chart('pyramid', '피라미드', 'pyramid', T.pyramidThumb()),
-]
-
-const GRID_SLOTS: SlotDef[] = [
-  { name: 'columns', label: '표시 컬럼', role: 'any', accept: ['string', 'number', 'date', 'boolean'], min: 1, max: 50 },
 ]
 
 const GRID_TEMPLATES: WidgetTemplate[] = [

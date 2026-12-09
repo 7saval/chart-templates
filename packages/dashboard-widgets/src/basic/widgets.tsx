@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { toFormSchema } from '@dashboard/core'
 import { defineWidget, type WidgetProps } from '@dashboard/react'
 import {
   emptyOptionsSchema,
@@ -47,6 +48,24 @@ function EmptyWidget(): null {
   return null
 }
 
-export const textWidget = defineWidget<TextOptions>({ type: 'text', label: '텍스트', component: TextWidget, optionsSchema: textOptionsSchema })
-export const imageWidget = defineWidget<ImageOptions>({ type: 'image', label: '이미지', component: ImageWidget, optionsSchema: imageOptionsSchema })
-export const emptyWidget = defineWidget<EmptyOptions>({ type: 'empty', label: '빈 위젯', component: EmptyWidget, optionsSchema: emptyOptionsSchema })
+export const textWidget = defineWidget<TextOptions>({
+  type: 'text',
+  label: '텍스트',
+  component: TextWidget,
+  optionsSchema: textOptionsSchema,
+  optionsForm: toFormSchema(textOptionsSchema),
+})
+export const imageWidget = defineWidget<ImageOptions>({
+  type: 'image',
+  label: '이미지',
+  component: ImageWidget,
+  optionsSchema: imageOptionsSchema,
+  optionsForm: toFormSchema(imageOptionsSchema),
+})
+export const emptyWidget = defineWidget<EmptyOptions>({
+  type: 'empty',
+  label: '빈 위젯',
+  component: EmptyWidget,
+  optionsSchema: emptyOptionsSchema,
+  optionsForm: toFormSchema(emptyOptionsSchema),
+})

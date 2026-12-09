@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react'
-import type { Highlight, QueryResult, WidgetSpec } from '@dashboard/core'
+import type { FormSchema, Highlight, QueryResult, SlotDef, WidgetSpec } from '@dashboard/core'
 import type { InteractionEvent } from '@dashboard/core'
 
 /** 위젯 컴포넌트가 받는 props. 데이터 로딩·필터 계산은 뷰어가 끝내고 결과만 넘긴다. */
@@ -23,8 +23,15 @@ export type WidgetDefinition<TOptions = Record<string, unknown>> = {
   component: ComponentType<WidgetProps<TOptions>>
   /** 옵션 검증(zod 등 safeParse를 가진 객체). 실패하면 위젯 자리에 오류를 보여준다. */
   optionsSchema?: { safeParse(v: unknown): { success: boolean; error?: unknown } }
-  /** 편집기(P2)용 메타 */
+  /** 편집기에 보이는 이름 */
   label?: string
+  /** 편집기 옵션 자동 폼(JSON Schema + FormMeta). toFormSchema(optionsSchema)로 만든다 */
+  optionsForm?: FormSchema
+  /**
+   * 현재 옵션 기준 슬롯 정의(편집기 데이터 탭). 차트 종류를 바꾸면 슬롯도 바뀌므로 템플릿이 아니라 위젯이 정한다.
+   * 없으면 데이터 바인딩이 없는 위젯으로 본다.
+   */
+  slotsFor?: (options: TOptions) => SlotDef[]
 }
 
 export type WidgetRegistry = {
